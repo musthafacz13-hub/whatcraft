@@ -1,0 +1,152 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Whatscraft — Onboarding</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="8564d4d6541ca880===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0E9F6E',
+        'primary-dark': '#0A7D56',
+        'primary-soft': '#DDF5EA',
+        'unread-badge': '#0E9F6E',
+        'read-tick': '#2D9CDB',
+        'error': '#E5484D',
+        'warning': '#F5A524',
+        'light-background': '#F7F8FA',
+        'light-surface': '#FFFFFF',
+        'light-chat-canvas': '#ECEFF3',
+        'light-outgoing-bubble': '#D6F5E3',
+        'light-incoming-bubble': '#FFFFFF',
+        'light-on-surface': '#111B21',
+        'light-on-surface-variant': '#667781',
+        'light-divider': '#E4E8EC',
+        'dark-background': '#0B141A',
+        'dark-surface': '#111B21',
+        'dark-chat-canvas': '#0D1418',
+        'dark-outgoing-bubble': '#0B5B43',
+        'dark-incoming-bubble': '#1F2C34',
+        'dark-on-surface': '#E9EDEF',
+        'dark-on-surface-variant': '#8696A0',
+        'dark-divider': '#222D34',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'card': '12px',
+        'bubble': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'heading': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'message': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'heading': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'message': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-medium': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'caption-medium': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col justify-between bg-light-surface px-lg pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
+
+    <!-- Top Action Bar -->
+    <header class="flex items-center justify-end pt-md">
+      <button data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-md rounded-full bg-transparent text-light-on-surface-variant transition-colors duration-state-change ease-state-change hover:bg-light-chat-canvas hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span data-design-text-token="body-medium" class="text-body-medium">Skip</span>
+      </button>
+    </header>
+
+    <!-- Center Illustration, Title Bar, Helper Line & Page Dots -->
+    <main class="flex-1 flex flex-col items-center justify-center gap-xl py-lg">
+
+      <!-- Large Simple Illustration Area -->
+      <div class="w-full max-w-[280px] aspect-square rounded-card bg-light-background border border-light-divider p-lg flex flex-col items-center justify-center gap-md" aria-hidden="true">
+        <div class="w-14 h-14 rounded-full bg-primary-soft text-primary-dark flex items-center justify-center">
+          <i data-lucide="messages-square" class="w-7 h-7 stroke-[1.75]"></i>
+        </div>
+
+        <div class="w-full flex flex-col gap-sm">
+          <!-- Incoming Bubble Shape -->
+          <div class="self-start w-4/5 bg-light-incoming-bubble border border-light-divider rounded-bubble rounded-tl-sm px-md py-sm shadow-sm flex flex-col gap-xs">
+            <div class="h-3 w-full rounded-full bg-light-on-surface/15"></div>
+            <div class="h-3 w-2/3 rounded-full bg-light-on-surface/15"></div>
+          </div>
+
+          <!-- Outgoing Bubble Shape -->
+          <div class="self-end w-3/4 bg-light-outgoing-bubble rounded-bubble rounded-tr-sm px-md py-sm shadow-sm flex flex-col gap-xs">
+            <div class="h-3 w-full rounded-full bg-light-on-surface/15"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Title Bar & One Helper Line (Grey Text Bars) -->
+      <div class="w-full flex flex-col items-center gap-md">
+        <div class="h-6 w-52 rounded-full bg-light-on-surface/20" aria-label="Onboarding title"></div>
+        <div class="h-3.5 w-64 rounded-full bg-light-on-surface-variant/25" aria-label="Onboarding helper text"></div>
+      </div>
+
+      <!-- Page Dots (1 of 3) -->
+      <div class="flex items-center justify-center gap-sm" role="status" aria-label="Step 1 of 3">
+        <span class="w-6 h-2 rounded-full bg-primary-dark"></span>
+        <span class="w-2 h-2 rounded-full bg-light-divider"></span>
+        <span class="w-2 h-2 rounded-full bg-light-divider"></span>
+      </div>
+
+    </main>
+
+    <!-- Bottom Primary Action -->
+    <footer class="pb-lg">
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full min-h-[48px] inline-flex items-center justify-center rounded-full bg-primary-dark text-light-surface px-lg py-sm transition-colors duration-state-change ease-state-change hover:bg-primary hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:scale-95">
+        <span data-design-text-token="body-medium" class="text-body-medium">Next</span>
+      </button>
+    </footer>
+
+  </div>
+
+
+
+</body></html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Whatscraft — Contact Info</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="8564d4d6541ca880===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0E9F6E',
+        'primary-dark': '#0A7D56',
+        'primary-soft': '#DDF5EA',
+        'unread-badge': '#0E9F6E',
+        'read-tick': '#2D9CDB',
+        'error': '#E5484D',
+        'warning': '#F5A524',
+        'light-background': '#F7F8FA',
+        'light-surface': '#FFFFFF',
+        'light-chat-canvas': '#ECEFF3',
+        'light-outgoing-bubble': '#D6F5E3',
+        'light-incoming-bubble': '#FFFFFF',
+        'light-on-surface': '#111B21',
+        'light-on-surface-variant': '#667781',
+        'light-divider': '#E4E8EC',
+        'dark-background': '#0B141A',
+        'dark-surface': '#111B21',
+        'dark-chat-canvas': '#0D1418',
+        'dark-outgoing-bubble': '#0B5B43',
+        'dark-incoming-bubble': '#1F2C34',
+        'dark-on-surface': '#E9EDEF',
+        'dark-on-surface-variant': '#8696A0',
+        'dark-divider': '#222D34',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'card': '12px',
+        'bubble': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'heading': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'message': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'heading': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'message': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-medium': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'caption-medium': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+
+  <div class="flex flex-col min-h-screen bg-light-background pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-10 flex items-center justify-between px-xs py-sm bg-light-surface border-b border-light-divider">
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Back to conversation" class="inline-flex items-center justify-center w-11 h-11 rounded-full text-light-on-surface-variant transition-colors duration-state-change ease-state-change hover:bg-light-chat-canvas hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <i data-lucide="arrow-left" class="w-6 h-6 stroke-[1.75]" aria-hidden="true"></i>
+      </button>
+
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="More options" class="inline-flex items-center justify-center w-11 h-11 rounded-full text-light-on-surface-variant transition-colors duration-state-change ease-state-change hover:bg-light-chat-canvas hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <i data-lucide="ellipsis-vertical" class="w-5 h-5 stroke-[1.75]" aria-hidden="true"></i>
+      </button>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 flex flex-col gap-md pb-xl">
+
+      <!-- Contact Hero: Large Avatar, Name Bar, Phone Bar, Call/Video/Search Row -->
+      <section aria-label="Contact details" class="bg-light-surface border-b border-light-divider px-md pt-sm pb-lg flex flex-col items-center gap-md">
+        <div data-component-id="avatar-editable" data-component-type="avatar" data-component-variant="icon" role="img" aria-label="Contact avatar" class="w-24 h-24 rounded-full bg-light-chat-canvas border border-light-divider text-light-on-surface-variant flex items-center justify-center">
+          <i data-lucide="user" class="w-10 h-10 stroke-[1.75]" aria-hidden="true"></i>
+        </div>
+
+        <div class="flex flex-col items-center gap-sm">
+          <div class="h-5 w-40 rounded-full bg-light-on-surface/20" aria-label="Contact name"></div>
+          <div class="h-3.5 w-32 rounded-full bg-light-on-surface-variant/25" aria-label="Phone number"></div>
+        </div>
+
+        <!-- Call / Video / Search Action Buttons Row -->
+        <div class="grid grid-cols-3 gap-sm w-full pt-xs">
+          <button type="button" class="min-h-[64px] rounded-card bg-light-background border border-light-divider flex flex-col items-center justify-center gap-xs text-primary-dark hover:bg-primary-soft transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <i data-lucide="phone" class="w-5 h-5 stroke-[1.75]" aria-hidden="true"></i>
+            <span data-design-text-token="caption-medium" class="text-caption-medium text-light-on-surface">Audio</span>
+          </button>
+
+          <button type="button" class="min-h-[64px] rounded-card bg-light-background border border-light-divider flex flex-col items-center justify-center gap-xs text-primary-dark hover:bg-primary-soft transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <i data-lucide="video" class="w-5 h-5 stroke-[1.75]" aria-hidden="true"></i>
+            <span data-design-text-token="caption-medium" class="text-caption-medium text-light-on-surface">Video</span>
+          </button>
+
+          <button type="button" class="min-h-[64px] rounded-card bg-light-background border border-light-divider flex flex-col items-center justify-center gap-xs text-primary-dark hover:bg-primary-soft transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <i data-lucide="search" class="w-5 h-5 stroke-[1.75]" aria-hidden="true"></i>
+            <span data-design-text-token="caption-medium" class="text-caption-medium text-light-on-surface">Search</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- About Bar Section -->
+      <section aria-label="About" class="bg-light-surface border-y border-light-divider px-md py-md flex flex-col gap-sm">
+        <span data-design-text-token="caption-medium" class="text-caption-medium text-light-on-surface-variant">About</span>
+        <div class="h-3.5 w-60 rounded-full bg-light-on-surface/15" aria-hidden="true"></div>
+      </section>
+
+      <!-- Media Preview Strip (3 Thumbnails) -->
+      <section aria-label="Shared media" class="bg-light-surface border-y border-light-divider px-md py-md flex flex-col gap-sm">
+        <button type="button" class="w-full min-h-[44px] flex items-center justify-between gap-sm text-left">
+          <span data-design-text-token="body-medium" class="text-body-medium text-light-on-surface">Media, links, and docs</span>
+          <i data-lucide="chevron-right" class="w-5 h-5 stroke-[1.75] text-light-on-surface-variant" aria-hidden="true"></i>
+        </button>
+
+        <div class="grid grid-cols-3 gap-sm">
+          <div class="aspect-square rounded-card bg-light-chat-canvas border border-light-divider flex items-center justify-center text-light-on-surface-variant" aria-label="Media thumbnail 1">
+            <i data-lucide="image" class="w-6 h-6 stroke-[1.75]" aria-hidden="true"></i>
+          </div>
+          <div class="aspect-square rounded-card bg-light-chat-canvas border border-light-divider flex items-center justify-center text-light-on-surface-variant" aria-label="Media thumbnail 2">
+            <i data-lucide="image" class="w-6 h-6 stroke-[1.75]" aria-hidden="true"></i>
+          </div>
+          <div class="aspect-square rounded-card bg-light-chat-canvas border border-light-divider flex items-center justify-center text-light-on-surface-variant" aria-label="Media thumbnail 3">
+            <i data-lucide="image" class="w-6 h-6 stroke-[1.75]" aria-hidden="true"></i>
+          </div>
+        </div>
+      </section>
+
+      <!-- Toggles: Mute, Chat lock, Disappearing messages -->
+      <section aria-label="Chat preferences" class="bg-light-surface border-y border-light-divider divide-y divide-light-divider">
+        <div class="flex items-center justify-between gap-md px-md py-sm min-h-[56px]">
+          <div class="flex items-center gap-md">
+            <i data-lucide="bell-off" class="w-5 h-5 stroke-[1.75] text-light-on-surface-variant" aria-hidden="true"></i>
+            <span data-design-text-token="body-medium" class="text-body-medium text-light-on-surface">Mute</span>
+          </div>
+          <button data-component-id="toggle-standard" data-component-type="toggle" data-component-variant="standard" type="button" role="switch" aria-checked="false" aria-label="Mute notifications" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full bg-light-divider p-0.5 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="pointer-events-none inline-block h-5 w-5 rounded-full bg-light-surface shadow-sm translate-x-0"></span>
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between gap-md px-md py-sm min-h-[56px]">
+          <div class="flex items-center gap-md">
+            <i data-lucide="lock" class="w-5 h-5 stroke-[1.75] text-light-on-surface-variant" aria-hidden="true"></i>
+            <span data-design-text-token="body-medium" class="text-body-medium text-light-on-surface">Chat lock</span>
+          </div>
+          <button data-component-id="toggle-standard" data-component-type="toggle" data-component-variant="standard" type="button" role="switch" aria-checked="false" aria-label="Chat lock" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full bg-light-divider p-0.5 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="pointer-events-none inline-block h-5 w-5 rounded-full bg-light-surface shadow-sm translate-x-0"></span>
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between gap-md px-md py-sm min-h-[56px]">
+          <div class="flex items-center gap-md">
+            <i data-lucide="timer" class="w-5 h-5 stroke-[1.75] text-light-on-surface-variant" aria-hidden="true"></i>
+            <div class="flex flex-col">
+              <span data-design-text-token="body-medium" class="text-body-medium text-light-on-surface">Disappearing messages</span>
+              <span data-design-text-token="caption" class="text-caption text-light-on-surface-variant">Off</span>
+            </div>
+          </div>
+          <button data-component-id="toggle-standard" data-component-type="toggle" data-component-variant="standard" type="button" role="switch" aria-checked="false" aria-label="Disappearing messages" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full bg-light-divider p-0.5 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="pointer-events-none inline-block h-5 w-5 rounded-full bg-light-surface shadow-sm translate-x-0"></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Red Actions: Block, Report -->
+      <section aria-label="Safety actions" class="bg-light-surface border-y border-light-divider divide-y divide-light-divider">
+        <button type="button" class="w-full min-h-[52px] px-md flex items-center gap-md hover:bg-light-background transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error">
+          <i data-lucide="ban" class="w-5 h-5 stroke-[1.75] text-error" aria-hidden="true"></i>
+          <span data-design-text-token="body-medium" class="text-body-medium text-light-on-surface">Block</span>
+        </button>
+
+        <button type="button" class="w-full min-h-[52px] px-md flex items-center gap-md hover:bg-light-background transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error">
+          <i data-lucide="flag" class="w-5 h-5 stroke-[1.75] text-error" aria-hidden="true"></i>
+          <span data-design-text-token="body-medium" class="text-body-medium text-light-on-surface">Report</span>
+        </button>
+      </section>
+
+    </main>
+
+  </div>
+
+
+
+</body></html>

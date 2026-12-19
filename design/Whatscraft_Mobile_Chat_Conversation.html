@@ -1,0 +1,263 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Whatscraft — Chat Conversation</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="8564d4d6541ca880===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0E9F6E',
+        'primary-dark': '#0A7D56',
+        'primary-soft': '#DDF5EA',
+        'unread-badge': '#0E9F6E',
+        'read-tick': '#2D9CDB',
+        'error': '#E5484D',
+        'warning': '#F5A524',
+        'light-background': '#F7F8FA',
+        'light-surface': '#FFFFFF',
+        'light-chat-canvas': '#ECEFF3',
+        'light-outgoing-bubble': '#D6F5E3',
+        'light-incoming-bubble': '#FFFFFF',
+        'light-on-surface': '#111B21',
+        'light-on-surface-variant': '#667781',
+        'light-divider': '#E4E8EC',
+        'dark-background': '#0B141A',
+        'dark-surface': '#111B21',
+        'dark-chat-canvas': '#0D1418',
+        'dark-outgoing-bubble': '#0B5B43',
+        'dark-incoming-bubble': '#1F2C34',
+        'dark-on-surface': '#E9EDEF',
+        'dark-on-surface-variant': '#8696A0',
+        'dark-divider': '#222D34',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'card': '12px',
+        'bubble': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'heading': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'message': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'heading': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'message': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-medium': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'caption-medium': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-light-chat-canvas text-light-on-surface font-body antialiased">
+
+  <div class="flex flex-col min-h-screen bg-light-chat-canvas pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
+
+    <!-- Top Conversation Bar -->
+    <header class="sticky top-0 z-10 flex items-center justify-between gap-xs px-xs py-sm bg-light-surface border-b border-light-divider">
+      <div class="flex items-center gap-xs min-w-0 flex-1">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Back to chats" class="inline-flex items-center justify-center w-11 h-11 rounded-full text-light-on-surface-variant transition-colors duration-state-change ease-state-change hover:bg-light-chat-canvas hover:text-light-on-surface shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <i data-lucide="arrow-left" class="w-6 h-6 stroke-[1.75]" aria-hidden="true"></i>
+        </button>
+
+        <!-- 32px Neutral Avatar Placeholder + Online Dot -->
+        <div data-component-id="avatar-chat" data-component-type="avatar" data-component-variant="icon" role="img" aria-label="Contact avatar" class="relative w-8 h-8 rounded-full bg-light-chat-canvas text-light-on-surface-variant flex items-center justify-center shrink-0">
+          <i data-lucide="user" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i>
+          <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-primary border-2 border-light-surface" aria-hidden="true"></span>
+        </div>
+
+        <!-- Name Bar & Status Line -->
+        <div class="flex flex-col gap-xs min-w-0 ml-xs">
+          <div class="h-3.5 w-28 rounded-full bg-light-on-surface/20" aria-label="Contact name"></div>
+          <div class="h-2.5 w-14 rounded-full bg-primary/40" aria-label="Online status"></div>
+        </div>
+      </div>
+
+      <!-- Call & Menu Icons -->
+      <div class="flex items-center shrink-0">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Voice call" class="inline-flex items-center justify-center w-11 h-11 rounded-full text-light-on-surface-variant transition-colors duration-state-change ease-state-change hover:bg-light-chat-canvas hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <i data-lucide="phone" class="w-5 h-5 stroke-[1.75]" aria-hidden="true"></i>
+        </button>
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="More options" class="inline-flex items-center justify-center w-11 h-11 rounded-full text-light-on-surface-variant transition-colors duration-state-change ease-state-change hover:bg-light-chat-canvas hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <i data-lucide="ellipsis-vertical" class="w-5 h-5 stroke-[1.75]" aria-hidden="true"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Message Canvas -->
+    <main aria-label="Messages" class="flex-1 flex flex-col gap-md px-md py-md overflow-y-auto">
+
+      <!-- Date Chip -->
+      <div class="self-center px-md py-xs rounded-full bg-light-surface border border-light-divider shadow-sm">
+        <div class="h-2.5 w-14 rounded-full bg-light-on-surface-variant/25" aria-hidden="true"></div>
+      </div>
+
+      <!-- 1. Incoming Bubble + Reaction Chip -->
+      <div class="self-start flex flex-col items-start max-w-[82%]">
+        <article data-component-id="card-bubble-incoming" data-component-type="card" data-component-variant="filled" class="w-full bg-light-incoming-bubble px-md py-sm rounded-bubble rounded-tl-sm shadow-sm flex flex-col gap-xs">
+          <div class="h-3 w-48 rounded-full bg-light-on-surface/15" aria-hidden="true"></div>
+          <div class="h-3 w-36 rounded-full bg-light-on-surface/15" aria-hidden="true"></div>
+          <div class="flex items-center justify-end mt-xs">
+            <div class="h-2 w-8 rounded-full bg-light-on-surface-variant/25" aria-hidden="true"></div>
+          </div>
+        </article>
+        <!-- Reaction Chip (Lucide icon, no emoji) -->
+        <div class="-mt-2 ml-sm px-sm py-0.5 rounded-full bg-light-surface border border-light-divider shadow-sm inline-flex items-center gap-xs">
+          <i data-lucide="thumbs-up" class="w-3.5 h-3.5 stroke-[1.75] text-primary-dark" aria-hidden="true"></i>
+          <span data-design-text-token="caption-medium" class="text-caption-medium text-light-on-surface-variant tabular-nums">1</span>
+        </div>
+      </div>
+
+      <!-- 2. Outgoing Bubble with Reply Quote + Read Double Tick -->
+      <article data-component-id="card-bubble-outgoing" data-component-type="card" data-component-variant="filled" class="self-end max-w-[82%] bg-light-outgoing-bubble px-md py-sm rounded-bubble rounded-tr-sm shadow-sm flex flex-col gap-sm">
+        <!-- Reply Quote -->
+        <div class="rounded-DEFAULT bg-light-surface/70 border-l-2 border-primary-dark px-sm py-xs flex flex-col gap-xs">
+          <div class="h-2.5 w-20 rounded-full bg-primary-dark/40" aria-hidden="true"></div>
+          <div class="h-2.5 w-40 rounded-full bg-light-on-surface-variant/25" aria-hidden="true"></div>
+        </div>
+        <div class="h-3 w-44 rounded-full bg-light-on-surface/15" aria-hidden="true"></div>
+        <div class="flex items-center justify-end gap-xs">
+          <div class="h-2 w-8 rounded-full bg-light-on-surface/20" aria-hidden="true"></div>
+          <i data-lucide="check-check" aria-label="Read" class="w-4 h-4 stroke-[1.75] text-read-tick"></i>
+        </div>
+      </article>
+
+      <!-- 3. Incoming Image Placeholder Bubble -->
+      <article data-component-id="card-bubble-incoming" data-component-type="card" data-component-variant="filled" class="self-start max-w-[82%] bg-light-incoming-bubble p-xs rounded-bubble rounded-tl-sm shadow-sm flex flex-col gap-xs">
+        <div class="w-56 h-32 rounded-card bg-light-chat-canvas border border-light-divider flex items-center justify-center text-light-on-surface-variant" aria-label="Image attachment placeholder">
+          <i data-lucide="image" class="w-8 h-8 stroke-[1.75]" aria-hidden="true"></i>
+        </div>
+        <div class="px-xs flex flex-col gap-xs pb-xs">
+          <div class="h-3 w-40 rounded-full bg-light-on-surface/15" aria-hidden="true"></div>
+          <div class="flex items-center justify-end">
+            <div class="h-2 w-8 rounded-full bg-light-on-surface-variant/25" aria-hidden="true"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. Outgoing Voice Note Waveform Bubble + Delivered Double Tick -->
+      <article data-component-id="card-bubble-outgoing" data-component-type="card" data-component-variant="filled" class="self-end max-w-[82%] bg-light-outgoing-bubble px-md py-sm rounded-bubble rounded-tr-sm shadow-sm flex flex-col gap-xs">
+        <div class="flex items-center gap-sm">
+          <button type="button" aria-label="Play voice note" class="w-9 h-9 rounded-full bg-primary-dark text-light-surface flex items-center justify-center shrink-0">
+            <i data-lucide="play" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i>
+          </button>
+          <!-- Waveform Bars -->
+          <div class="flex items-center gap-xs h-6" aria-label="Voice waveform">
+            <span class="w-1 h-2 rounded-full bg-primary-dark/60"></span>
+            <span class="w-1 h-4 rounded-full bg-primary-dark/60"></span>
+            <span class="w-1 h-6 rounded-full bg-primary-dark/60"></span>
+            <span class="w-1 h-3 rounded-full bg-primary-dark/60"></span>
+            <span class="w-1 h-5 rounded-full bg-light-on-surface/25"></span>
+            <span class="w-1 h-3 rounded-full bg-light-on-surface/25"></span>
+            <span class="w-1 h-6 rounded-full bg-light-on-surface/25"></span>
+            <span class="w-1 h-4 rounded-full bg-light-on-surface/25"></span>
+            <span class="w-1 h-2 rounded-full bg-light-on-surface/25"></span>
+            <span class="w-1 h-5 rounded-full bg-light-on-surface/25"></span>
+            <span class="w-1 h-3 rounded-full bg-light-on-surface/25"></span>
+            <span class="w-1 h-4 rounded-full bg-light-on-surface/25"></span>
+          </div>
+        </div>
+        <div class="flex items-center justify-between gap-md">
+          <div class="h-2 w-8 rounded-full bg-light-on-surface/20" aria-hidden="true"></div>
+          <div class="flex items-center gap-xs">
+            <div class="h-2 w-8 rounded-full bg-light-on-surface/20" aria-hidden="true"></div>
+            <i data-lucide="check-check" aria-label="Delivered" class="w-4 h-4 stroke-[1.75] text-light-on-surface-variant"></i>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5. Incoming Document Card Bubble -->
+      <article data-component-id="card-bubble-incoming" data-component-type="card" data-component-variant="filled" class="self-start max-w-[82%] bg-light-incoming-bubble p-sm rounded-bubble rounded-tl-sm shadow-sm flex flex-col gap-xs">
+        <div class="rounded-card bg-light-background border border-light-divider p-sm flex items-center gap-sm">
+          <div class="w-10 h-10 rounded-DEFAULT bg-primary-soft text-primary-dark flex items-center justify-center shrink-0">
+            <i data-lucide="file-text" class="w-5 h-5 stroke-[1.75]" aria-hidden="true"></i>
+          </div>
+          <div class="flex flex-col gap-xs pr-md">
+            <div class="h-3 w-32 rounded-full bg-light-on-surface/20" aria-hidden="true"></div>
+            <div class="h-2.5 w-16 rounded-full bg-light-on-surface-variant/25" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="flex items-center justify-end">
+          <div class="h-2 w-8 rounded-full bg-light-on-surface-variant/25" aria-hidden="true"></div>
+        </div>
+      </article>
+
+      <!-- 6. Outgoing Bubble + Sent Single Tick -->
+      <article data-component-id="card-bubble-outgoing" data-component-type="card" data-component-variant="filled" class="self-end max-w-[82%] bg-light-outgoing-bubble px-md py-sm rounded-bubble rounded-tr-sm shadow-sm flex flex-col gap-xs">
+        <div class="h-3 w-36 rounded-full bg-light-on-surface/15" aria-hidden="true"></div>
+        <div class="flex items-center justify-end gap-xs">
+          <div class="h-2 w-8 rounded-full bg-light-on-surface/20" aria-hidden="true"></div>
+          <i data-lucide="check" aria-label="Sent" class="w-4 h-4 stroke-[1.75] text-light-on-surface-variant"></i>
+        </div>
+      </article>
+
+    </main>
+
+    <!-- Bottom Input Bar (Emoji, Text Field, Attach, Camera, Mic) -->
+    <footer class="sticky bottom-0 z-10 bg-light-surface border-t border-light-divider px-sm py-sm flex items-center gap-xs">
+      <div class="flex-1 flex items-center min-h-[44px] rounded-full bg-light-background border border-light-divider px-xs gap-xs focus-within:border-primary focus-within:bg-light-surface transition-colors duration-state-change ease-state-change">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Insert reaction" class="inline-flex items-center justify-center w-11 h-11 rounded-full text-light-on-surface-variant hover:text-light-on-surface shrink-0">
+          <i data-lucide="smile" class="w-5 h-5 stroke-[1.75]" aria-hidden="true"></i>
+        </button>
+
+        <input id="composer-input" type="text" aria-label="Message" placeholder="Message" data-design-text-token="body" class="flex-1 min-w-0 bg-transparent border-0 p-0 text-body text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Attach file" class="inline-flex items-center justify-center w-11 h-11 rounded-full text-light-on-surface-variant hover:text-light-on-surface shrink-0">
+          <i data-lucide="paperclip" class="w-5 h-5 stroke-[1.75]" aria-hidden="true"></i>
+        </button>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open camera" class="inline-flex items-center justify-center w-11 h-11 rounded-full text-light-on-surface-variant hover:text-light-on-surface shrink-0">
+          <i data-lucide="camera" class="w-5 h-5 stroke-[1.75]" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <button data-component-id="button-icon-primary" data-component-type="button" data-component-variant="icon" type="button" aria-label="Record voice message" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-primary-dark text-light-surface transition-colors duration-state-change ease-state-change hover:bg-primary hover:text-light-on-surface shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <i data-lucide="mic" class="w-5 h-5 stroke-[1.75]" aria-hidden="true"></i>
+      </button>
+    </footer>
+
+  </div>
+
+
+
+</body></html>

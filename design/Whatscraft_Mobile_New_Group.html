@@ -1,0 +1,263 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Whatscraft — New Group</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="8564d4d6541ca880===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0E9F6E',
+        'primary-dark': '#0A7D56',
+        'primary-soft': '#DDF5EA',
+        'unread-badge': '#0E9F6E',
+        'read-tick': '#2D9CDB',
+        'error': '#E5484D',
+        'warning': '#F5A524',
+        'light-background': '#F7F8FA',
+        'light-surface': '#FFFFFF',
+        'light-chat-canvas': '#ECEFF3',
+        'light-outgoing-bubble': '#D6F5E3',
+        'light-incoming-bubble': '#FFFFFF',
+        'light-on-surface': '#111B21',
+        'light-on-surface-variant': '#667781',
+        'light-divider': '#E4E8EC',
+        'dark-background': '#0B141A',
+        'dark-surface': '#111B21',
+        'dark-chat-canvas': '#0D1418',
+        'dark-outgoing-bubble': '#0B5B43',
+        'dark-incoming-bubble': '#1F2C34',
+        'dark-on-surface': '#E9EDEF',
+        'dark-on-surface-variant': '#8696A0',
+        'dark-divider': '#222D34',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'card': '12px',
+        'bubble': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'heading': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'message': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'heading': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'message': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-medium': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'caption-medium': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="relative flex flex-col min-h-screen bg-light-surface pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
+
+    <!-- Top App Bar + Selected Chips + Search -->
+    <header class="sticky top-0 z-10 flex flex-col gap-sm bg-light-surface border-b border-light-divider pt-sm pb-md">
+      <div class="flex items-center gap-xs px-xs">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Back to new chat" class="inline-flex items-center justify-center w-11 h-11 rounded-full text-light-on-surface-variant transition-colors duration-state-change ease-state-change hover:bg-light-chat-canvas hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <i data-lucide="arrow-left" class="w-6 h-6 stroke-[1.75]" aria-hidden="true"></i>
+        </button>
+
+        <div class="flex flex-col">
+          <h1 data-design-text-token="title" class="font-title text-title text-light-on-surface">New group</h1>
+          <span data-design-text-token="caption" class="text-caption text-light-on-surface-variant tabular-nums">3 selected</span>
+        </div>
+      </div>
+
+      <!-- Selected Chips in a Horizontal Row -->
+      <div class="flex items-center gap-sm px-md py-xs overflow-x-auto" role="list" aria-label="Selected members">
+        <button type="button" role="listitem" aria-label="Remove selected member" class="inline-flex items-center gap-xs pl-xs pr-sm py-xs min-h-[36px] rounded-full bg-primary-soft border border-light-divider shrink-0">
+          <span class="w-7 h-7 rounded-full bg-light-surface text-light-on-surface-variant flex items-center justify-center">
+            <i data-lucide="user" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i>
+          </span>
+          <span class="h-2.5 w-14 rounded-full bg-light-on-surface/20" aria-hidden="true"></span>
+          <i data-lucide="x" class="w-3.5 h-3.5 stroke-[1.75] text-light-on-surface-variant" aria-hidden="true"></i>
+        </button>
+
+        <button type="button" role="listitem" aria-label="Remove selected member" class="inline-flex items-center gap-xs pl-xs pr-sm py-xs min-h-[36px] rounded-full bg-primary-soft border border-light-divider shrink-0">
+          <span class="w-7 h-7 rounded-full bg-light-surface text-light-on-surface-variant flex items-center justify-center">
+            <i data-lucide="user" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i>
+          </span>
+          <span class="h-2.5 w-16 rounded-full bg-light-on-surface/20" aria-hidden="true"></span>
+          <i data-lucide="x" class="w-3.5 h-3.5 stroke-[1.75] text-light-on-surface-variant" aria-hidden="true"></i>
+        </button>
+
+        <button type="button" role="listitem" aria-label="Remove selected member" class="inline-flex items-center gap-xs pl-xs pr-sm py-xs min-h-[36px] rounded-full bg-primary-soft border border-light-divider shrink-0">
+          <span class="w-7 h-7 rounded-full bg-light-surface text-light-on-surface-variant flex items-center justify-center">
+            <i data-lucide="user" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i>
+          </span>
+          <span class="h-2.5 w-12 rounded-full bg-light-on-surface/20" aria-hidden="true"></span>
+          <i data-lucide="x" class="w-3.5 h-3.5 stroke-[1.75] text-light-on-surface-variant" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <!-- Search Input -->
+      <div class="px-md">
+        <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex items-center w-full min-h-[44px] rounded-full bg-light-background border border-light-divider px-md py-sm focus-within:border-primary focus-within:bg-light-surface transition-colors duration-state-change ease-state-change">
+          <i data-lucide="search" aria-hidden="true" class="w-5 h-5 stroke-[1.75] text-light-on-surface-variant mr-sm shrink-0"></i>
+          <input id="group-member-search" type="search" aria-label="Search contacts" placeholder="Search" data-design-text-token="body" class="w-full bg-transparent border-0 p-0 text-body text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+        </form>
+      </div>
+    </header>
+
+    <!-- Skeleton Contact Rows with Checkbox Circles -->
+    <main class="flex-1 flex flex-col divide-y divide-light-divider overflow-y-auto pb-2xl" role="list" aria-label="Contacts">
+
+      <!-- Row 1: Checked -->
+      <button type="button" role="listitem" aria-pressed="true" class="w-full text-left flex items-center justify-between gap-md px-md py-sm min-h-[64px] bg-primary-soft/30 hover:bg-light-background transition-colors duration-state-change ease-state-change">
+        <div class="flex items-center gap-md min-w-0 flex-1">
+          <div data-component-id="avatar-list-online" data-component-type="avatar" data-component-variant="icon" role="img" aria-label="Contact avatar" class="w-10 h-10 rounded-full bg-light-chat-canvas text-light-on-surface-variant flex items-center justify-center shrink-0">
+            <i data-lucide="user" class="w-5 h-5 stroke-[1.75]" aria-hidden="true"></i>
+          </div>
+          <div class="flex flex-col gap-xs min-w-0">
+            <div class="h-3.5 w-32 rounded-full bg-light-on-surface/20" aria-hidden="true"></div>
+            <div class="h-3 w-44 rounded-full bg-light-divider" aria-hidden="true"></div>
+          </div>
+        </div>
+        <span class="w-6 h-6 rounded-full bg-primary-dark text-light-surface flex items-center justify-center shrink-0">
+          <i data-lucide="check" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i>
+        </span>
+      </button>
+
+      <!-- Row 2: Checked -->
+      <button type="button" role="listitem" aria-pressed="true" class="w-full text-left flex items-center justify-between gap-md px-md py-sm min-h-[64px] bg-primary-soft/30 hover:bg-light-background transition-colors duration-state-change ease-state-change">
+        <div class="flex items-center gap-md min-w-0 flex-1">
+          <div data-component-id="avatar-list-online" data-component-type="avatar" data-component-variant="icon" role="img" aria-label="Contact avatar" class="w-10 h-10 rounded-full bg-light-chat-canvas text-light-on-surface-variant flex items-center justify-center shrink-0">
+            <i data-lucide="user" class="w-5 h-5 stroke-[1.75]" aria-hidden="true"></i>
+          </div>
+          <div class="flex flex-col gap-xs min-w-0">
+            <div class="h-3.5 w-28 rounded-full bg-light-on-surface/20" aria-hidden="true"></div>
+            <div class="h-3 w-36 rounded-full bg-light-divider" aria-hidden="true"></div>
+          </div>
+        </div>
+        <span class="w-6 h-6 rounded-full bg-primary-dark text-light-surface flex items-center justify-center shrink-0">
+          <i data-lucide="check" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i>
+        </span>
+      </button>
+
+      <!-- Row 3: Unchecked -->
+      <button type="button" role="listitem" aria-pressed="false" class="w-full text-left flex items-center justify-between gap-md px-md py-sm min-h-[64px] hover:bg-light-background transition-colors duration-state-change ease-state-change">
+        <div class="flex items-center gap-md min-w-0 flex-1">
+          <div data-component-id="avatar-list-online" data-component-type="avatar" data-component-variant="icon" role="img" aria-label="Contact avatar" class="w-10 h-10 rounded-full bg-light-chat-canvas text-light-on-surface-variant flex items-center justify-center shrink-0">
+            <i data-lucide="user" class="w-5 h-5 stroke-[1.75]" aria-hidden="true"></i>
+          </div>
+          <div class="flex flex-col gap-xs min-w-0">
+            <div class="h-3.5 w-36 rounded-full bg-light-on-surface/20" aria-hidden="true"></div>
+            <div class="h-3 w-48 rounded-full bg-light-divider" aria-hidden="true"></div>
+          </div>
+        </div>
+        <span class="w-6 h-6 rounded-full border-2 border-light-divider bg-light-surface shrink-0"></span>
+      </button>
+
+      <!-- Row 4: Checked -->
+      <button type="button" role="listitem" aria-pressed="true" class="w-full text-left flex items-center justify-between gap-md px-md py-sm min-h-[64px] bg-primary-soft/30 hover:bg-light-background transition-colors duration-state-change ease-state-change">
+        <div class="flex items-center gap-md min-w-0 flex-1">
+          <div data-component-id="avatar-list-online" data-component-type="avatar" data-component-variant="icon" role="img" aria-label="Contact avatar" class="w-10 h-10 rounded-full bg-light-chat-canvas text-light-on-surface-variant flex items-center justify-center shrink-0">
+            <i data-lucide="user" class="w-5 h-5 stroke-[1.75]" aria-hidden="true"></i>
+          </div>
+          <div class="flex flex-col gap-xs min-w-0">
+            <div class="h-3.5 w-24 rounded-full bg-light-on-surface/20" aria-hidden="true"></div>
+            <div class="h-3 w-40 rounded-full bg-light-divider" aria-hidden="true"></div>
+          </div>
+        </div>
+        <span class="w-6 h-6 rounded-full bg-primary-dark text-light-surface flex items-center justify-center shrink-0">
+          <i data-lucide="check" class="w-4 h-4 stroke-[1.75]" aria-hidden="true"></i>
+        </span>
+      </button>
+
+      <!-- Row 5: Unchecked -->
+      <button type="button" role="listitem" aria-pressed="false" class="w-full text-left flex items-center justify-between gap-md px-md py-sm min-h-[64px] hover:bg-light-background transition-colors duration-state-change ease-state-change">
+        <div class="flex items-center gap-md min-w-0 flex-1">
+          <div data-component-id="avatar-list-online" data-component-type="avatar" data-component-variant="icon" role="img" aria-label="Contact avatar" class="w-10 h-10 rounded-full bg-light-chat-canvas text-light-on-surface-variant flex items-center justify-center shrink-0">
+            <i data-lucide="user" class="w-5 h-5 stroke-[1.75]" aria-hidden="true"></i>
+          </div>
+          <div class="flex flex-col gap-xs min-w-0">
+            <div class="h-3.5 w-32 rounded-full bg-light-on-surface/20" aria-hidden="true"></div>
+            <div class="h-3 w-44 rounded-full bg-light-divider" aria-hidden="true"></div>
+          </div>
+        </div>
+        <span class="w-6 h-6 rounded-full border-2 border-light-divider bg-light-surface shrink-0"></span>
+      </button>
+
+      <!-- Row 6: Unchecked -->
+      <button type="button" role="listitem" aria-pressed="false" class="w-full text-left flex items-center justify-between gap-md px-md py-sm min-h-[64px] hover:bg-light-background transition-colors duration-state-change ease-state-change">
+        <div class="flex items-center gap-md min-w-0 flex-1">
+          <div data-component-id="avatar-list-online" data-component-type="avatar" data-component-variant="icon" role="img" aria-label="Contact avatar" class="w-10 h-10 rounded-full bg-light-chat-canvas text-light-on-surface-variant flex items-center justify-center shrink-0">
+            <i data-lucide="user" class="w-5 h-5 stroke-[1.75]" aria-hidden="true"></i>
+          </div>
+          <div class="flex flex-col gap-xs min-w-0">
+            <div class="h-3.5 w-28 rounded-full bg-light-on-surface/20" aria-hidden="true"></div>
+            <div class="h-3 w-36 rounded-full bg-light-divider" aria-hidden="true"></div>
+          </div>
+        </div>
+        <span class="w-6 h-6 rounded-full border-2 border-light-divider bg-light-surface shrink-0"></span>
+      </button>
+
+      <!-- Row 7: Unchecked -->
+      <button type="button" role="listitem" aria-pressed="false" class="w-full text-left flex items-center justify-between gap-md px-md py-sm min-h-[64px] hover:bg-light-background transition-colors duration-state-change ease-state-change">
+        <div class="flex items-center gap-md min-w-0 flex-1">
+          <div data-component-id="avatar-list-online" data-component-type="avatar" data-component-variant="icon" role="img" aria-label="Contact avatar" class="w-10 h-10 rounded-full bg-light-chat-canvas text-light-on-surface-variant flex items-center justify-center shrink-0">
+            <i data-lucide="user" class="w-5 h-5 stroke-[1.75]" aria-hidden="true"></i>
+          </div>
+          <div class="flex flex-col gap-xs min-w-0">
+            <div class="h-3.5 w-36 rounded-full bg-light-on-surface/20" aria-hidden="true"></div>
+            <div class="h-3 w-40 rounded-full bg-light-divider" aria-hidden="true"></div>
+          </div>
+        </div>
+        <span class="w-6 h-6 rounded-full border-2 border-light-divider bg-light-surface shrink-0"></span>
+      </button>
+
+    </main>
+
+    <!-- Floating Green Next Arrow Button -->
+    <button data-component-id="button-icon-primary" data-component-type="button" data-component-variant="icon" type="button" aria-label="Next" class="fixed bottom-6 right-4 z-20 inline-flex items-center justify-center w-14 h-14 rounded-full bg-primary-dark text-light-surface shadow-lg transition-colors duration-state-change ease-state-change hover:bg-primary hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:scale-95">
+      <i data-lucide="arrow-right" class="w-6 h-6 stroke-[1.75]" aria-hidden="true"></i>
+    </button>
+
+  </div>
+
+
+
+</body></html>

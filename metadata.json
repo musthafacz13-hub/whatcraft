@@ -1,0 +1,6 @@
+{
+  "name": "Whatscraft",
+  "description": "Mobile-first and desktop messaging web application built from Whatscraft design specifications.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

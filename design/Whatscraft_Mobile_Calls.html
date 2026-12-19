@@ -1,0 +1,286 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Whatscraft — Calls</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="8564d4d6541ca880===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0E9F6E',
+        'primary-dark': '#0A7D56',
+        'primary-soft': '#DDF5EA',
+        'unread-badge': '#0E9F6E',
+        'read-tick': '#2D9CDB',
+        'error': '#E5484D',
+        'warning': '#F5A524',
+        'light-background': '#F7F8FA',
+        'light-surface': '#FFFFFF',
+        'light-chat-canvas': '#ECEFF3',
+        'light-outgoing-bubble': '#D6F5E3',
+        'light-incoming-bubble': '#FFFFFF',
+        'light-on-surface': '#111B21',
+        'light-on-surface-variant': '#667781',
+        'light-divider': '#E4E8EC',
+        'dark-background': '#0B141A',
+        'dark-surface': '#111B21',
+        'dark-chat-canvas': '#0D1418',
+        'dark-outgoing-bubble': '#0B5B43',
+        'dark-incoming-bubble': '#1F2C34',
+        'dark-on-surface': '#E9EDEF',
+        'dark-on-surface-variant': '#8696A0',
+        'dark-divider': '#222D34',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'card': '12px',
+        'bubble': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'heading': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'message': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'heading': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'message': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-medium': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'caption-medium': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="relative flex flex-col min-h-screen bg-light-surface pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
+
+    <!-- Top App Bar -->
+    <header class="sticky top-0 z-10 flex items-center justify-between gap-sm px-md py-sm bg-light-surface border-b border-light-divider">
+      <h1 data-design-text-token="heading" class="font-heading text-heading text-light-on-surface">Calls</h1>
+
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Search calls" class="inline-flex items-center justify-center w-11 h-11 rounded-full text-light-on-surface-variant transition-colors duration-state-change ease-state-change hover:bg-light-chat-canvas hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <i data-lucide="search" class="w-6 h-6 stroke-[1.75]" aria-hidden="true"></i>
+      </button>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 flex flex-col overflow-y-auto pb-24">
+
+      <!-- Create Call Link Row -->
+      <section class="border-b border-light-divider">
+        <button type="button" class="w-full flex items-center gap-md px-md py-sm min-h-[72px] text-left hover:bg-light-background transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:bg-light-background">
+          <div class="w-12 h-12 rounded-full bg-primary-dark text-light-surface flex items-center justify-center shrink-0">
+            <i data-lucide="link-2" class="w-5 h-5 stroke-[2]" aria-hidden="true"></i>
+          </div>
+          <div class="flex flex-col gap-1.5 min-w-0 flex-1">
+            <span data-design-text-token="body-medium" class="text-body-medium text-light-on-surface whitespace-nowrap">Create call link</span>
+            <div class="h-2.5 w-36 rounded-full bg-light-on-surface-variant/25" aria-hidden="true"></div>
+          </div>
+        </button>
+      </section>
+
+      <!-- Recent Call History -->
+      <section aria-labelledby="recent-calls-heading" class="flex flex-col pt-md">
+        <div class="px-md pb-xs">
+          <h2 id="recent-calls-heading" data-design-text-token="caption-medium" class="font-caption text-caption-medium text-light-on-surface-variant uppercase tracking-wide">Recent</h2>
+        </div>
+
+        <ul class="flex flex-col divide-y divide-light-divider">
+          <!-- Row 1: Incoming -->
+          <li class="flex items-center justify-between gap-sm px-md py-sm min-h-[68px]">
+            <div class="flex items-center gap-md min-w-0 flex-1">
+              <div class="w-12 h-12 rounded-full bg-light-chat-canvas border border-light-divider flex items-center justify-center text-light-on-surface-variant shrink-0">
+                <i data-lucide="user" class="w-6 h-6 stroke-[1.5]" aria-hidden="true"></i>
+              </div>
+              <div class="flex flex-col gap-2 min-w-0 flex-1">
+                <div class="h-3.5 w-32 rounded-full bg-light-on-surface/20" aria-hidden="true"></div>
+                <div class="flex items-center gap-1.5">
+                  <i data-lucide="arrow-down-left" class="w-4 h-4 stroke-[2] text-primary shrink-0" aria-hidden="true"></i>
+                  <div class="h-2.5 w-24 rounded-full bg-light-on-surface-variant/25" aria-hidden="true"></div>
+                </div>
+              </div>
+            </div>
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Call back" class="inline-flex items-center justify-center w-11 h-11 rounded-full text-primary-dark transition-colors duration-state-change ease-state-change hover:bg-primary-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shrink-0">
+              <i data-lucide="phone" class="w-5 h-5 stroke-[1.75]" aria-hidden="true"></i>
+            </button>
+          </li>
+
+          <!-- Row 2: Missed (Red) -->
+          <li class="flex items-center justify-between gap-sm px-md py-sm min-h-[68px]">
+            <div class="flex items-center gap-md min-w-0 flex-1">
+              <div class="w-12 h-12 rounded-full bg-light-chat-canvas border border-light-divider flex items-center justify-center text-light-on-surface-variant shrink-0">
+                <i data-lucide="user" class="w-6 h-6 stroke-[1.5]" aria-hidden="true"></i>
+              </div>
+              <div class="flex flex-col gap-2 min-w-0 flex-1">
+                <div class="h-3.5 w-28 rounded-full bg-error/25" aria-hidden="true"></div>
+                <div class="flex items-center gap-1.5">
+                  <i data-lucide="arrow-down-left" class="w-4 h-4 stroke-[2] text-error shrink-0" aria-hidden="true"></i>
+                  <div class="h-2.5 w-20 rounded-full bg-light-on-surface-variant/25" aria-hidden="true"></div>
+                </div>
+              </div>
+            </div>
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Video call back" class="inline-flex items-center justify-center w-11 h-11 rounded-full text-primary-dark transition-colors duration-state-change ease-state-change hover:bg-primary-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shrink-0">
+              <i data-lucide="video" class="w-5 h-5 stroke-[1.75]" aria-hidden="true"></i>
+            </button>
+          </li>
+
+          <!-- Row 3: Outgoing -->
+          <li class="flex items-center justify-between gap-sm px-md py-sm min-h-[68px]">
+            <div class="flex items-center gap-md min-w-0 flex-1">
+              <div class="w-12 h-12 rounded-full bg-light-chat-canvas border border-light-divider flex items-center justify-center text-light-on-surface-variant shrink-0">
+                <i data-lucide="user" class="w-6 h-6 stroke-[1.5]" aria-hidden="true"></i>
+              </div>
+              <div class="flex flex-col gap-2 min-w-0 flex-1">
+                <div class="h-3.5 w-36 rounded-full bg-light-on-surface/20" aria-hidden="true"></div>
+                <div class="flex items-center gap-1.5">
+                  <i data-lucide="arrow-up-right" class="w-4 h-4 stroke-[2] text-primary shrink-0" aria-hidden="true"></i>
+                  <div class="h-2.5 w-28 rounded-full bg-light-on-surface-variant/25" aria-hidden="true"></div>
+                </div>
+              </div>
+            </div>
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Call back" class="inline-flex items-center justify-center w-11 h-11 rounded-full text-primary-dark transition-colors duration-state-change ease-state-change hover:bg-primary-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shrink-0">
+              <i data-lucide="phone" class="w-5 h-5 stroke-[1.75]" aria-hidden="true"></i>
+            </button>
+          </li>
+
+          <!-- Row 4: Missed (Red) -->
+          <li class="flex items-center justify-between gap-sm px-md py-sm min-h-[68px]">
+            <div class="flex items-center gap-md min-w-0 flex-1">
+              <div class="w-12 h-12 rounded-full bg-light-chat-canvas border border-light-divider flex items-center justify-center text-light-on-surface-variant shrink-0">
+                <i data-lucide="user" class="w-6 h-6 stroke-[1.5]" aria-hidden="true"></i>
+              </div>
+              <div class="flex flex-col gap-2 min-w-0 flex-1">
+                <div class="h-3.5 w-24 rounded-full bg-error/25" aria-hidden="true"></div>
+                <div class="flex items-center gap-1.5">
+                  <i data-lucide="arrow-down-left" class="w-4 h-4 stroke-[2] text-error shrink-0" aria-hidden="true"></i>
+                  <div class="h-2.5 w-24 rounded-full bg-light-on-surface-variant/25" aria-hidden="true"></div>
+                </div>
+              </div>
+            </div>
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Call back" class="inline-flex items-center justify-center w-11 h-11 rounded-full text-primary-dark transition-colors duration-state-change ease-state-change hover:bg-primary-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shrink-0">
+              <i data-lucide="phone" class="w-5 h-5 stroke-[1.75]" aria-hidden="true"></i>
+            </button>
+          </li>
+
+          <!-- Row 5: Incoming -->
+          <li class="flex items-center justify-between gap-sm px-md py-sm min-h-[68px]">
+            <div class="flex items-center gap-md min-w-0 flex-1">
+              <div class="w-12 h-12 rounded-full bg-light-chat-canvas border border-light-divider flex items-center justify-center text-light-on-surface-variant shrink-0">
+                <i data-lucide="user" class="w-6 h-6 stroke-[1.5]" aria-hidden="true"></i>
+              </div>
+              <div class="flex flex-col gap-2 min-w-0 flex-1">
+                <div class="h-3.5 w-32 rounded-full bg-light-on-surface/20" aria-hidden="true"></div>
+                <div class="flex items-center gap-1.5">
+                  <i data-lucide="arrow-down-left" class="w-4 h-4 stroke-[2] text-primary shrink-0" aria-hidden="true"></i>
+                  <div class="h-2.5 w-20 rounded-full bg-light-on-surface-variant/25" aria-hidden="true"></div>
+                </div>
+              </div>
+            </div>
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Video call back" class="inline-flex items-center justify-center w-11 h-11 rounded-full text-primary-dark transition-colors duration-state-change ease-state-change hover:bg-primary-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shrink-0">
+              <i data-lucide="video" class="w-5 h-5 stroke-[1.75]" aria-hidden="true"></i>
+            </button>
+          </li>
+
+          <!-- Row 6: Outgoing -->
+          <li class="flex items-center justify-between gap-sm px-md py-sm min-h-[68px]">
+            <div class="flex items-center gap-md min-w-0 flex-1">
+              <div class="w-12 h-12 rounded-full bg-light-chat-canvas border border-light-divider flex items-center justify-center text-light-on-surface-variant shrink-0">
+                <i data-lucide="user" class="w-6 h-6 stroke-[1.5]" aria-hidden="true"></i>
+              </div>
+              <div class="flex flex-col gap-2 min-w-0 flex-1">
+                <div class="h-3.5 w-28 rounded-full bg-light-on-surface/20" aria-hidden="true"></div>
+                <div class="flex items-center gap-1.5">
+                  <i data-lucide="arrow-up-right" class="w-4 h-4 stroke-[2] text-primary shrink-0" aria-hidden="true"></i>
+                  <div class="h-2.5 w-24 rounded-full bg-light-on-surface-variant/25" aria-hidden="true"></div>
+                </div>
+              </div>
+            </div>
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Call back" class="inline-flex items-center justify-center w-11 h-11 rounded-full text-primary-dark transition-colors duration-state-change ease-state-change hover:bg-primary-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shrink-0">
+              <i data-lucide="phone" class="w-5 h-5 stroke-[1.75]" aria-hidden="true"></i>
+            </button>
+          </li>
+        </ul>
+      </section>
+
+    </main>
+
+    <!-- Floating "New call" Button -->
+    <button data-component-id="button-icon-primary" data-component-type="button" data-component-variant="icon" type="button" aria-label="New call" class="fixed bottom-20 right-4 z-20 inline-flex items-center justify-center w-14 h-14 rounded-full bg-primary-dark text-light-surface shadow-lg transition-colors duration-state-change ease-state-change hover:bg-primary hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:scale-95">
+      <i data-lucide="phone-call" class="w-6 h-6 stroke-[1.75]" aria-hidden="true"></i>
+    </button>
+
+    <!-- Bottom Tab Bar Navigation (Calls active) -->
+    <nav aria-label="Bottom navigation" class="sticky bottom-0 z-10 grid grid-cols-4 bg-light-surface border-t border-light-divider px-sm py-xs">
+      <button type="button" class="flex flex-col items-center justify-center gap-xs min-h-[52px] rounded-card text-light-on-surface-variant hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <div class="inline-flex items-center justify-center px-md py-xs rounded-full">
+          <i data-lucide="messages-square" class="w-6 h-6 stroke-[1.75]" aria-hidden="true"></i>
+        </div>
+        <span data-design-text-token="caption" class="font-caption text-caption">Chats</span>
+      </button>
+
+      <button type="button" class="flex flex-col items-center justify-center gap-xs min-h-[52px] rounded-card text-light-on-surface-variant hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <div class="inline-flex items-center justify-center px-md py-xs rounded-full">
+          <i data-lucide="circle-dot" class="w-6 h-6 stroke-[1.75]" aria-hidden="true"></i>
+        </div>
+        <span data-design-text-token="caption" class="font-caption text-caption">Updates</span>
+      </button>
+
+      <button type="button" aria-current="page" class="flex flex-col items-center justify-center gap-xs min-h-[52px] rounded-card text-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <div class="inline-flex items-center justify-center px-md py-xs rounded-full bg-primary-soft">
+          <i data-lucide="phone" class="w-6 h-6 stroke-[1.75]" aria-hidden="true"></i>
+        </div>
+        <span data-design-text-token="caption-medium" class="font-caption text-caption-medium">Calls</span>
+      </button>
+
+      <button type="button" class="flex flex-col items-center justify-center gap-xs min-h-[52px] rounded-card text-light-on-surface-variant hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <div class="inline-flex items-center justify-center px-md py-xs rounded-full">
+          <i data-lucide="settings" class="w-6 h-6 stroke-[1.75]" aria-hidden="true"></i>
+        </div>
+        <span data-design-text-token="caption" class="font-caption text-caption">Settings</span>
+      </button>
+    </nav>
+
+  </div>
+
+
+
+</body></html>
