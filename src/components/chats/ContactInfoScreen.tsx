@@ -15,10 +15,9 @@ import {
 import { useApp } from '../../context/AppContext';
 import { Conversation } from '../../types/whatscraft';
 import { Avatar } from '../common/Avatar';
-import { SkeletonBar } from '../common/SkeletonText';
 import { AppBar, Button, ListRow, Sheet, Switch } from '../common/UI';
 
-export const ContactInfoScreen: React.FC = () => {
+export const ContactInfoScreen: React.FC<{ isDesktopPane?: boolean }> = () => {
   const {
     conversations,
     activeConversationId,
@@ -54,7 +53,7 @@ export const ContactInfoScreen: React.FC = () => {
   };
 
   return (
-    <div className="flex flex-col min-h-dvh-screen bg-light-background dark:bg-dark-background">
+    <div className="flex-1 min-h-0 h-full overflow-hidden flex flex-col bg-light-background dark:bg-dark-background">
       <AppBar
         onBack={goBack}
         backLabel="Back to conversation"
@@ -70,7 +69,7 @@ export const ContactInfoScreen: React.FC = () => {
       />
 
       {/* Main Scrollable Content */}
-      <main className="flex-1 flex flex-col gap-md pb-safe-lg">
+      <main className="flex-1 min-h-0 overflow-y-auto flex flex-col gap-md pb-safe-lg">
         {/* Contact Hero */}
         <section
           aria-label="Contact details"
@@ -82,30 +81,24 @@ export const ContactInfoScreen: React.FC = () => {
             label={displayName || contact?.roleLabel || 'Contact avatar'}
           />
 
-          <div className="flex flex-col items-center gap-sm">
-            {displayName ? (
-              <h1 className="font-title text-title text-light-on-surface dark:text-dark-on-surface">
-                {displayName}
-              </h1>
-            ) : (
-              <SkeletonBar widthClass="w-40" heightClass="h-5" tone="strong" />
-            )}
+          <div className="flex flex-col items-center gap-sm text-center">
+            <h1 className="font-title text-title text-light-on-surface dark:text-dark-on-surface">
+              {displayName || contact?.roleLabel || (isGroup ? 'Group chat' : 'Contact')}
+            </h1>
 
             {isGroup ? (
               <span className="text-body text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
-                Group · {(conversation.memberIds?.length || 3) + 1} members
-              </span>
-            ) : contact?.phoneLabel ? (
-              <span className="text-body text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
-                {contact.phoneLabel}
+                Group · {(conversation.memberIds?.length || 0) + 1} members
               </span>
             ) : (
-              <SkeletonBar widthClass="w-32" heightClass="h-3.5" tone="medium" />
+              <span className="text-body text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+                {contact?.phoneLabel || 'Whatscraft contact'}
+              </span>
             )}
           </div>
 
           {/* Audio / Video / Search Action Buttons */}
-          <div className="grid grid-cols-3 gap-sm w-full pt-xs max-w-md">
+          <div className="grid grid-cols-3 gap-sm w-full pt-xs max-w-frame-md">
             <button
               type="button"
               onClick={() => startCall(conversation.contactId || 'contact-1', 'audio')}
@@ -149,13 +142,9 @@ export const ContactInfoScreen: React.FC = () => {
           <span className="text-caption-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
             {isGroup ? 'Group description' : 'About'}
           </span>
-          {contact?.aboutLabel ? (
-            <p className="text-body text-light-on-surface dark:text-dark-on-surface">
-              {contact.aboutLabel}
-            </p>
-          ) : (
-            <SkeletonBar widthClass="w-60" heightClass="h-3.5" tone="strong" />
-          )}
+          <p className="text-body text-light-on-surface dark:text-dark-on-surface">
+            {contact?.aboutLabel || 'Hey there! I am using Whatscraft.'}
+          </p>
         </section>
 
         {/* Group Members */}
@@ -166,10 +155,10 @@ export const ContactInfoScreen: React.FC = () => {
           >
             <div className="px-md py-sm">
               <span className="text-caption-medium text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
-                {(conversation.memberIds?.length || 3) + 1} participants
+                {(conversation.memberIds?.length || 0) + 1} participants
               </span>
             </div>
-            {(conversation.memberIds || ['contact-1', 'contact-2', 'contact-3']).map((mid) => {
+            {(conversation.memberIds || []).map((mid) => {
               const member = contacts.find((c) => c.id === mid);
               return (
                 <ListRow
@@ -180,20 +169,13 @@ export const ContactInfoScreen: React.FC = () => {
                       type="user"
                       size="sm"
                       online={member?.isOnline}
-                      label={member?.displayName || member?.roleLabel}
+                      label={member?.displayName || member?.roleLabel || 'Member'}
                     />
                   }
                   title={
-                    member?.displayName ? (
-                      <span className="text-body-medium text-light-on-surface dark:text-dark-on-surface">
-                        {member.displayName}
-                      </span>
-                    ) : (
-                      <SkeletonBar
-                        widthClass={member?.skeletonWidths.name || 'w-28'}
-                        heightClass="h-3.5"
-                      />
-                    )
+                    <span className="text-body-medium text-light-on-surface dark:text-dark-on-surface">
+                      {member?.displayName || member?.roleLabel || 'Group member'}
+                    </span>
                   }
                 />
               );

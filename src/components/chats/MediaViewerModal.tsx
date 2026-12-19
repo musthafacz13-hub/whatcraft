@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import {
   Camera,
   Download,
@@ -16,13 +16,22 @@ export const MediaViewerModal: React.FC = () => {
   const [caption, setCaption] = useState('');
   const [zoomed, setZoomed] = useState(false);
 
-  if (!mediaPreview) return null;
-
-  const close = () => {
+  const close = useCallback(() => {
     setCaption('');
     setZoomed(false);
     setMediaPreview(null);
-  };
+  }, [setMediaPreview]);
+
+  useEffect(() => {
+    if (!mediaPreview) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') close();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mediaPreview, close]);
+
+  if (!mediaPreview) return null;
 
   const handleSendMedia = (e: React.FormEvent) => {
     e.preventDefault();
@@ -37,6 +46,8 @@ export const MediaViewerModal: React.FC = () => {
         },
       });
       showToast('Media sent');
+    } else {
+      showToast('Select a conversation first');
     }
     close();
   };
@@ -49,14 +60,14 @@ export const MediaViewerModal: React.FC = () => {
       className="fixed inset-0 z-50 flex flex-col justify-between bg-dark-background text-dark-on-surface"
     >
       {/* Top Bar */}
-      <header className="flex items-center justify-between px-md pt-safe bg-dark-surface border-b border-dark-divider">
+      <header className="shrink-0 flex items-center justify-between px-md pt-safe bg-dark-surface border-b border-dark-divider">
         <div className="flex items-center justify-between w-full min-h-row py-xs gap-sm">
           <div className="flex items-center gap-sm min-w-0">
             <button
               type="button"
               aria-label="Close media viewer"
               onClick={close}
-              className="inline-flex items-center justify-center w-tap h-tap min-w-tap min-h-tap rounded-full text-dark-on-surface hover:bg-dark-incoming-bubble cursor-pointer -ml-sm"
+              className="inline-flex items-center justify-center w-tap h-tap min-w-tap min-h-tap rounded-full text-dark-on-surface hover:bg-dark-incoming-bubble cursor-pointer -ml-sm shrink-0"
             >
               <X className="w-icon h-icon" aria-hidden="true" />
             </button>
@@ -100,7 +111,7 @@ export const MediaViewerModal: React.FC = () => {
       </header>
 
       {/* Media Canvas */}
-      <main className="flex-1 flex items-center justify-center p-lg overflow-hidden">
+      <main className="flex-1 min-h-0 flex items-center justify-center p-md sm:p-lg overflow-hidden">
         {mediaPreview.previewUrl ? (
           <img
             src={mediaPreview.previewUrl}
@@ -111,7 +122,7 @@ export const MediaViewerModal: React.FC = () => {
           />
         ) : (
           <div
-            className={`w-full max-w-md aspect-media rounded-card bg-dark-incoming-bubble border border-dark-divider flex flex-col items-center justify-center gap-md transition-transform duration-200 ${
+            className={`w-full max-w-frame-md aspect-media rounded-card bg-dark-incoming-bubble border border-dark-divider flex flex-col items-center justify-center gap-md p-md text-center transition-transform duration-200 ${
               zoomed ? 'scale-110' : 'scale-100'
             }`}
           >
@@ -122,9 +133,11 @@ export const MediaViewerModal: React.FC = () => {
             ) : (
               <ImageIcon className="w-icon-hero h-icon-hero text-dark-on-surface-variant" aria-hidden="true" />
             )}
-            <span className="text-body-medium text-dark-on-surface">{mediaPreview.title}</span>
+            <span className="text-body-medium text-dark-on-surface break-words max-w-full">
+              {mediaPreview.title}
+            </span>
             {mediaPreview.subtitle && (
-              <span className="text-caption text-dark-on-surface-variant">
+              <span className="text-caption text-dark-on-surface-variant break-words max-w-full">
                 {mediaPreview.subtitle}
               </span>
             )}
@@ -134,8 +147,8 @@ export const MediaViewerModal: React.FC = () => {
 
       {/* Footer: Send Caption Bar */}
       {mediaPreview.mode === 'send' && (
-        <footer className="px-md pt-md pb-safe bg-dark-surface border-t border-dark-divider">
-          <form onSubmit={handleSendMedia} className="max-w-lg mx-auto flex items-center gap-sm">
+        <footer className="shrink-0 px-md pt-md pb-safe bg-dark-surface border-t border-dark-divider">
+          <form onSubmit={handleSendMedia} className="max-w-frame-lg mx-auto flex items-center gap-sm">
             <div className="flex-1 flex items-center min-h-tap px-md rounded-full bg-dark-background border border-dark-divider focus-within:border-primary">
               <input
                 type="text"
@@ -158,3 +171,4 @@ export const MediaViewerModal: React.FC = () => {
     </div>
   );
 };
+

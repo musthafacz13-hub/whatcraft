@@ -28,7 +28,7 @@ export const BottomNav: React.FC<{ active: MainTab }> = ({ active }) => {
   return (
     <nav
       aria-label="Bottom navigation"
-      className="sticky bottom-0 z-10 grid grid-cols-4 bg-light-surface dark:bg-dark-surface border-t border-light-divider dark:border-dark-divider px-sm pt-xs pb-safe"
+      className="shrink-0 sticky bottom-0 z-10 grid grid-cols-4 bg-light-surface dark:bg-dark-surface border-t border-light-divider dark:border-dark-divider px-sm pt-xs pb-safe"
     >
       {tabs.map((tab) => {
         const Icon = tab.icon;
@@ -56,7 +56,9 @@ export const BottomNav: React.FC<{ active: MainTab }> = ({ active }) => {
                   aria-label={`${totalUnread} unread`}
                   className="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-badge h-badge px-xs rounded-full bg-primary-dark text-light-surface"
                 >
-                  <span className="text-caption-medium tabular-nums">{totalUnread}</span>
+                  <span className="text-caption-medium tabular-nums">
+                    {totalUnread > 99 ? '99+' : totalUnread}
+                  </span>
                 </span>
               )}
             </div>

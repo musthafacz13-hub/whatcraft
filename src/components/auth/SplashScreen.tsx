@@ -74,9 +74,9 @@ export const SplashScreen: React.FC = () => {
   );
 
   return (
-    <div className="relative min-h-dvh-screen w-full bg-light-surface dark:bg-dark-background">
+    <div className="relative min-h-dvh-screen w-full overflow-y-auto bg-light-surface dark:bg-dark-background">
       {/* Discreet top-right theme & continue controls */}
-      <div className="fixed splash-controls-pos z-20 flex items-center gap-sm">
+      <div className="absolute splash-controls-pos z-20 flex items-center gap-sm">
         <button
           type="button"
           onClick={toggleTheme}
@@ -98,7 +98,7 @@ export const SplashScreen: React.FC = () => {
       <main className="hidden md:grid md:grid-cols-2 min-h-dvh-screen w-full">
         <section
           aria-label="Splash screen light mode"
-          className="flex flex-col items-center justify-between min-h-dvh-screen bg-light-surface px-md"
+          className="flex flex-col items-center justify-between min-h-dvh-screen bg-light-surface px-md pt-16"
         >
           {renderBrandBlock(false)}
           <div className="pb-2xl flex items-center justify-center">
@@ -119,7 +119,7 @@ export const SplashScreen: React.FC = () => {
 
         <section
           aria-label="Splash screen dark mode"
-          className="flex flex-col items-center justify-between min-h-dvh-screen bg-dark-background px-md border-l border-dark-divider"
+          className="flex flex-col items-center justify-between min-h-dvh-screen bg-dark-background px-md pt-16 border-l border-dark-divider"
         >
           {renderBrandBlock(true)}
           <div className="pb-2xl flex items-center justify-center">
@@ -141,7 +141,7 @@ export const SplashScreen: React.FC = () => {
 
       {/* Mobile: Active Theme Splash */}
       <main
-        className={`flex md:hidden flex-col items-center justify-between min-h-dvh-screen px-md pb-safe-lg ${
+        className={`flex md:hidden flex-col items-center justify-between min-h-dvh-screen px-md pt-16 pb-safe-lg ${
           theme === 'dark' ? 'bg-dark-background' : 'bg-light-surface'
         }`}
       >
@@ -163,3 +163,4 @@ export const SplashScreen: React.FC = () => {
     </div>
   );
 };
+

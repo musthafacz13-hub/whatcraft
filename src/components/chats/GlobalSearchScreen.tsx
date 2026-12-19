@@ -3,14 +3,23 @@ import { FileText, Image as ImageIcon, Mic, Search, Users } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { Avatar } from '../common/Avatar';
 import { EmptyStateCard } from '../common/Dialogs';
-import { SkeletonBar } from '../common/SkeletonText';
+import { ChatListSkeleton } from '../common/SkeletonText';
 import { AppBar, ListRow, SearchInput } from '../common/UI';
 
 type SearchCategory = 'all' | 'photos' | 'documents' | 'audio' | 'contacts';
 
-export const GlobalSearchScreen: React.FC = () => {
-  const { conversations, contacts, getContactById, openConversation, createOrOpenDirectChat, goBack } =
-    useApp();
+export const GlobalSearchScreen: React.FC<{ isDesktopPane?: boolean }> = ({
+  isDesktopPane = false,
+}) => {
+  const {
+    isLoading,
+    conversations,
+    contacts,
+    getContactById,
+    openConversation,
+    createOrOpenDirectChat,
+    goBack,
+  } = useApp();
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<SearchCategory>('all');
 
@@ -54,9 +63,9 @@ export const GlobalSearchScreen: React.FC = () => {
   ];
 
   return (
-    <div className="flex flex-col min-h-dvh-screen bg-light-surface dark:bg-dark-surface">
+    <div className="flex flex-col flex-1 min-h-0 h-full overflow-hidden bg-light-surface dark:bg-dark-surface">
       <AppBar
-        onBack={goBack}
+        onBack={isDesktopPane ? undefined : goBack}
         backLabel="Back"
         leftSlot={
           <div className="flex-1 min-w-0">
@@ -70,7 +79,7 @@ export const GlobalSearchScreen: React.FC = () => {
           </div>
         }
         bottomSlot={
-          <div className="flex items-center gap-xs overflow-x-auto">
+          <div className="flex items-center gap-xs overflow-x-auto no-scrollbar">
             {categories.map((cat) => {
               const Icon = cat.icon;
               const active = category === cat.id;
@@ -94,91 +103,117 @@ export const GlobalSearchScreen: React.FC = () => {
         }
       />
 
-      <main className="flex-1 overflow-y-auto divide-y divide-light-divider dark:divide-dark-divider pb-safe">
-        {category !== 'contacts' && matchingConversations.length > 0 && (
-          <section>
-            <div className="px-md py-sm bg-light-background dark:bg-dark-background border-b border-light-divider dark:border-dark-divider">
-              <h2 className="text-caption-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                Conversations
-              </h2>
-            </div>
-            <div className="divide-y divide-light-divider dark:divide-dark-divider">
-              {matchingConversations.map((c) => {
-                const contact = getContactById(c.contactId);
-                const name = c.title || contact?.displayName;
-                return (
-                  <ListRow
-                    key={c.id}
-                    size="md"
-                    onClick={() => openConversation(c.id)}
-                    leading={
-                      <Avatar
-                        type={c.type === 'group' ? 'group' : 'user'}
+      <main className="flex-1 min-h-0 overflow-y-auto divide-y divide-light-divider dark:divide-dark-divider pb-safe">
+        {isLoading ? (
+          <ChatListSkeleton count={5} />
+        ) : (
+          <>
+            {category !== 'contacts' && matchingConversations.length > 0 && (
+              <section>
+                <div className="px-md py-sm bg-light-background dark:bg-dark-background border-b border-light-divider dark:border-dark-divider">
+                  <h2 className="text-caption-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    Conversations
+                  </h2>
+                </div>
+                <div className="divide-y divide-light-divider dark:divide-dark-divider">
+                  {matchingConversations.map((c) => {
+                    const contact = getContactById(c.contactId);
+                    const name =
+                      c.title || contact?.displayName || contact?.roleLabel || 'Conversation';
+                    const lastMsg = c.messages[c.messages.length - 1];
+                    const previewText =
+                      lastMsg?.text || lastMsg?.attachment?.label || 'No messages yet';
+                    return (
+                      <ListRow
+                        key={c.id}
                         size="md"
-                        label={name || contact?.roleLabel}
+                        onClick={() => openConversation(c.id)}
+                        leading={
+                          <Avatar
+                            type={c.type === 'group' ? 'group' : 'user'}
+                            size="md"
+                            label={name}
+                          />
+                        }
+                        title={
+                          <span className="text-body-medium text-light-on-surface dark:text-dark-on-surface truncate">
+                            {name}
+                          </span>
+                        }
+                        subtitle={
+                          <span className="text-caption text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">
+                            {previewText}
+                          </span>
+                        }
                       />
-                    }
-                    title={
-                      name ? (
+                    );
+                  })}
+                </div>
+              </section>
+            )}
+
+            {(category === 'all' || category === 'contacts') && matchingContacts.length > 0 && (
+              <section>
+                <div className="px-md py-sm bg-light-background dark:bg-dark-background border-b border-light-divider dark:border-dark-divider">
+                  <h2 className="text-caption-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    Contacts
+                  </h2>
+                </div>
+                <div className="divide-y divide-light-divider dark:divide-dark-divider">
+                  {matchingContacts.map((ct) => (
+                    <ListRow
+                      key={ct.id}
+                      size="md"
+                      onClick={() => createOrOpenDirectChat(ct.id)}
+                      leading={
+                        <Avatar
+                          type="user"
+                          size="md"
+                          label={ct.displayName || ct.roleLabel}
+                        />
+                      }
+                      title={
                         <span className="text-body-medium text-light-on-surface dark:text-dark-on-surface truncate">
-                          {name}
+                          {ct.displayName || ct.roleLabel}
                         </span>
-                      ) : (
-                        <SkeletonBar widthClass={c.skeletonWidths.name} heightClass="h-3.5" />
-                      )
-                    }
-                    subtitle={
-                      <SkeletonBar widthClass={c.skeletonWidths.preview} heightClass="h-3" tone="subtle" />
-                    }
-                  />
-                );
-              })}
-            </div>
-          </section>
-        )}
+                      }
+                      subtitle={
+                        ct.phoneLabel ? (
+                          <span className="text-caption text-light-on-surface-variant dark:text-dark-on-surface-variant truncate tabular-nums">
+                            {ct.phoneLabel}
+                          </span>
+                        ) : undefined
+                      }
+                    />
+                  ))}
+                </div>
+              </section>
+            )}
 
-        {(category === 'all' || category === 'contacts') && matchingContacts.length > 0 && (
-          <section>
-            <div className="px-md py-sm bg-light-background dark:bg-dark-background border-b border-light-divider dark:border-dark-divider">
-              <h2 className="text-caption-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                Contacts
-              </h2>
-            </div>
-            <div className="divide-y divide-light-divider dark:divide-dark-divider">
-              {matchingContacts.map((ct) => (
-                <ListRow
-                  key={ct.id}
-                  size="md"
-                  onClick={() => createOrOpenDirectChat(ct.id)}
-                  leading={<Avatar type="user" size="md" label={ct.displayName || ct.roleLabel} />}
-                  title={
-                    ct.displayName ? (
-                      <span className="text-body-medium text-light-on-surface dark:text-dark-on-surface truncate">
-                        {ct.displayName}
-                      </span>
-                    ) : (
-                      <SkeletonBar widthClass={ct.skeletonWidths.name} heightClass="h-3.5" />
-                    )
-                  }
-                />
-              ))}
-            </div>
-          </section>
-        )}
-
-        {matchingConversations.length === 0 && matchingContacts.length === 0 && (
-          <EmptyStateCard
-            icon={Search}
-            title="No results found"
-            description="No conversations, media, or contacts matched your search."
-            actionLabel="Reset search"
-            onAction={() => {
-              setQuery('');
-              setCategory('all');
-            }}
-          />
+            {matchingConversations.length === 0 && matchingContacts.length === 0 && (
+              <EmptyStateCard
+                icon={Search}
+                title={q || category !== 'all' ? 'No results found' : 'Nothing to search yet'}
+                description={
+                  q || category !== 'all'
+                    ? 'No conversations, media, or contacts matched your search.'
+                    : 'Start a chat or add contacts to search messages and shared media here.'
+                }
+                actionLabel={q || category !== 'all' ? 'Reset search' : undefined}
+                onAction={
+                  q || category !== 'all'
+                    ? () => {
+                        setQuery('');
+                        setCategory('all');
+                      }
+                    : undefined
+                }
+              />
+            )}
+          </>
         )}
       </main>
     </div>
   );
 };
+

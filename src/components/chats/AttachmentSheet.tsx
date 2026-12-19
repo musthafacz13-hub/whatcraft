@@ -171,34 +171,40 @@ export const AttachmentSheet: React.FC = () => {
           </div>
         ) : (
           <div className="divide-y divide-light-divider dark:divide-dark-divider">
-            {contacts.map((c) => (
-              <ListRow
-                key={c.id}
-                size="sm"
-                onClick={() => {
-                  if (targetConvId) {
-                    sendMessage(targetConvId, {
-                      attachment: {
-                        type: 'contact',
-                        label: c.displayName || c.roleLabel,
-                      },
-                    });
+            {contacts.length > 0 ? (
+              contacts.map((c) => (
+                <ListRow
+                  key={c.id}
+                  size="sm"
+                  onClick={() => {
+                    if (targetConvId) {
+                      sendMessage(targetConvId, {
+                        attachment: {
+                          type: 'contact',
+                          label: c.displayName || c.roleLabel,
+                        },
+                      });
+                    }
+                    closeAll();
+                    showToast('Contact shared');
+                  }}
+                  leading={
+                    <div className="w-10 h-10 rounded-full bg-light-chat-canvas dark:bg-dark-incoming-bubble flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">
+                      <User className="w-icon h-icon" aria-hidden="true" />
+                    </div>
                   }
-                  closeAll();
-                  showToast('Contact shared');
-                }}
-                leading={
-                  <div className="w-10 h-10 rounded-full bg-light-chat-canvas dark:bg-dark-incoming-bubble flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">
-                    <User className="w-icon h-icon" aria-hidden="true" />
-                  </div>
-                }
-                title={
-                  <span className="text-body-medium text-light-on-surface dark:text-dark-on-surface truncate">
-                    {c.displayName || c.roleLabel}
-                  </span>
-                }
-              />
-            ))}
+                  title={
+                    <span className="text-body-medium text-light-on-surface dark:text-dark-on-surface truncate">
+                      {c.displayName || c.roleLabel}
+                    </span>
+                  }
+                />
+              ))
+            ) : (
+              <p className="py-lg text-center text-body text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                No contacts saved yet. Add a contact from New chat to share it here.
+              </p>
+            )}
           </div>
         )}
       </Sheet>

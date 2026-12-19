@@ -58,8 +58,8 @@ export const DesktopShell: React.FC = () => {
     if (screen === 'archived-chats') {
       return <ChatsHomeView isDesktopPanel showArchivedOnly />;
     }
-    if (screen === 'new-chat') return <NewChatScreen />;
-    if (screen === 'new-group') return <NewGroupScreen />;
+    if (screen === 'new-chat') return <NewChatScreen isDesktopPanel />;
+    if (screen === 'new-group') return <NewGroupScreen isDesktopPanel />;
     if (activeTab === 'updates' || screen === 'updates') {
       return <UpdatesView isDesktopPanel />;
     }
@@ -86,31 +86,31 @@ export const DesktopShell: React.FC = () => {
   const renderRightPane = () => {
     switch (screen) {
       case 'contact-info':
-        return <ContactInfoScreen />;
+        return <ContactInfoScreen isDesktopPane />;
       case 'locked-chats':
-        return <LockedChatsScreen />;
+        return <LockedChatsScreen isDesktopPane />;
       case 'global-search':
-        return <GlobalSearchScreen />;
+        return <GlobalSearchScreen isDesktopPane />;
       case 'message-info':
-        return <MessageInfoScreen />;
+        return <MessageInfoScreen isDesktopPane />;
       case 'forward':
-        return <ForwardScreen />;
+        return <ForwardScreen isDesktopPane />;
       case 'edit-profile':
-        return <EditProfileScreen />;
+        return <EditProfileScreen isDesktopPane />;
       case 'account-settings':
-        return <AccountSettingsScreen />;
+        return <AccountSettingsScreen isDesktopPane />;
       case 'privacy-settings':
-        return <PrivacySettingsScreen />;
+        return <PrivacySettingsScreen isDesktopPane />;
       case 'blocked-contacts':
-        return <BlockedContactsScreen />;
+        return <BlockedContactsScreen isDesktopPane />;
       case 'chats-settings':
-        return <ChatsSettingsScreen />;
+        return <ChatsSettingsScreen isDesktopPane />;
       case 'notifications-settings':
-        return <NotificationsSettingsScreen />;
+        return <NotificationsSettingsScreen isDesktopPane />;
       case 'storage-settings':
-        return <StorageSettingsScreen />;
+        return <StorageSettingsScreen isDesktopPane />;
       case 'help':
-        return <HelpScreen />;
+        return <HelpScreen isDesktopPane />;
       default:
         return <ConversationPane isDesktopPane />;
     }
@@ -161,7 +161,9 @@ export const DesktopShell: React.FC = () => {
               <MessagesSquare className="w-icon h-icon" aria-hidden="true" />
               {totalUnread > 0 && (
                 <span className="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-badge h-badge px-xs rounded-full bg-primary-dark text-light-surface">
-                  <span className="text-caption-medium tabular-nums">{totalUnread}</span>
+                  <span className="text-caption-medium tabular-nums">
+                    {totalUnread > 99 ? '99+' : totalUnread}
+                  </span>
                 </span>
               )}
             </button>
@@ -279,13 +281,13 @@ export const DesktopShell: React.FC = () => {
       {/* Column 2: Chat List / Active Tab Panel */}
       <aside
         aria-label="Workspace list"
-        className="flex flex-col bg-light-surface dark:bg-dark-surface border-r border-light-divider dark:border-dark-divider h-full overflow-hidden"
+        className="relative flex flex-col bg-light-surface dark:bg-dark-surface border-r border-light-divider dark:border-dark-divider h-full min-h-0 min-w-0 overflow-hidden"
       >
         {renderMiddlePanel()}
       </aside>
 
       {/* Column 3: Active Chat / Detail Pane */}
-      <main className="flex flex-col bg-light-chat-canvas dark:bg-dark-chat-canvas h-full overflow-y-auto">
+      <main className="relative flex flex-col bg-light-chat-canvas dark:bg-dark-chat-canvas h-full min-h-0 min-w-0 overflow-hidden">
         {renderRightPane()}
       </main>
     </div>

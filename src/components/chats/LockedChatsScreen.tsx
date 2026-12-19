@@ -3,12 +3,15 @@ import { Delete, Lock, Unlock } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { Avatar } from '../common/Avatar';
 import { EmptyStateCard } from '../common/Dialogs';
-import { SkeletonBar } from '../common/SkeletonText';
-import { AppBar, Button, ListRow } from '../common/UI';
+import { ChatListSkeleton } from '../common/SkeletonText';
+import { AppBar, Button } from '../common/UI';
 
-export const LockedChatsScreen: React.FC = () => {
+export const LockedChatsScreen: React.FC<{ isDesktopPane?: boolean }> = ({
+  isDesktopPane = false,
+}) => {
   const {
     goBack,
+    isLoading,
     conversations,
     getContactById,
     openConversation,
@@ -39,10 +42,10 @@ export const LockedChatsScreen: React.FC = () => {
   };
 
   return (
-    <div className="flex flex-col min-h-dvh-screen bg-light-surface dark:bg-dark-surface">
+    <div className="flex flex-col flex-1 min-h-0 h-full overflow-hidden bg-light-surface dark:bg-dark-surface">
       <AppBar
         title="Locked chats"
-        onBack={goBack}
+        onBack={isDesktopPane ? undefined : goBack}
         backLabel="Back"
         rightSlot={
           lockedUnlocked ? (
@@ -62,12 +65,12 @@ export const LockedChatsScreen: React.FC = () => {
       />
 
       {!lockedUnlocked ? (
-        <main className="flex-1 flex flex-col justify-between">
+        <main className="flex-1 min-h-0 overflow-y-auto flex flex-col justify-between">
           <div className="flex-1 flex flex-col items-center justify-center px-lg py-xl gap-lg text-center">
-            <div className="w-16 h-16 rounded-full bg-primary-soft dark:bg-primary/20 text-primary-dark dark:text-primary flex items-center justify-center">
+            <div className="w-16 h-16 rounded-full bg-primary-soft dark:bg-primary/20 text-primary-dark dark:text-primary flex items-center justify-center shrink-0">
               <Lock className="w-icon h-icon" aria-hidden="true" />
             </div>
-            <div className="flex flex-col gap-xs max-w-xs">
+            <div className="flex flex-col gap-xs max-w-frame-xs w-full">
               <h2 className="font-title text-title text-light-on-surface dark:text-dark-on-surface">
                 Enter chat lock passcode
               </h2>
@@ -95,9 +98,9 @@ export const LockedChatsScreen: React.FC = () => {
           {/* Numeric Keypad */}
           <section
             aria-label="Passcode keypad"
-            className="bg-light-chat-canvas dark:bg-dark-background border-t border-light-divider dark:border-dark-divider p-sm pb-safe"
+            className="shrink-0 bg-light-chat-canvas dark:bg-dark-background border-t border-light-divider dark:border-dark-divider p-sm pb-safe"
           >
-            <div className="grid grid-cols-3 gap-xs max-w-md mx-auto">
+            <div className="grid grid-cols-3 gap-xs max-w-frame-md mx-auto">
               {['1', '2', '3', '4', '5', '6', '7', '8', '9'].map((n) => (
                 <button
                   key={n}
@@ -128,11 +131,16 @@ export const LockedChatsScreen: React.FC = () => {
           </section>
         </main>
       ) : (
-        <main className="flex-1 flex flex-col divide-y divide-light-divider dark:divide-dark-divider pb-safe">
-          {lockedChats.length > 0 ? (
+        <main className="flex-1 min-h-0 overflow-y-auto flex flex-col divide-y divide-light-divider dark:divide-dark-divider pb-safe">
+          {isLoading ? (
+            <ChatListSkeleton count={4} />
+          ) : lockedChats.length > 0 ? (
             lockedChats.map((conv) => {
               const contact = getContactById(conv.contactId);
-              const name = conv.title || contact?.displayName;
+              const name = conv.title || contact?.displayName || contact?.roleLabel || 'Locked chat';
+              const lastMsg = conv.messages[conv.messages.length - 1];
+              const previewText =
+                lastMsg?.text || lastMsg?.attachment?.label || 'No messages yet';
               return (
                 <div
                   key={conv.id}
@@ -146,24 +154,22 @@ export const LockedChatsScreen: React.FC = () => {
                     <Avatar
                       type={conv.type === 'group' ? 'group' : 'user'}
                       size="md"
-                      label={name || contact?.roleLabel}
+                      label={name}
                     />
                     <div className="flex flex-col gap-xs min-w-0 flex-1">
-                      {name ? (
-                        <span className="text-body-medium text-light-on-surface dark:text-dark-on-surface truncate">
-                          {name}
-                        </span>
-                      ) : (
-                        <SkeletonBar widthClass={conv.skeletonWidths.name} heightClass="h-3.5" />
-                      )}
-                      <SkeletonBar widthClass={conv.skeletonWidths.preview} heightClass="h-3" tone="subtle" />
+                      <span className="text-body-medium text-light-on-surface dark:text-dark-on-surface truncate">
+                        {name}
+                      </span>
+                      <span className="text-caption text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">
+                        {previewText}
+                      </span>
                     </div>
                   </button>
                   <Button
                     variant="icon"
                     aria-label="Unlock chat"
                     onClick={() => toggleLockConversation(conv.id)}
-                    className="text-primary-dark dark:text-primary"
+                    className="text-primary-dark dark:text-primary shrink-0"
                   >
                     <Unlock className="w-icon h-icon" aria-hidden="true" />
                   </Button>
@@ -182,3 +188,4 @@ export const LockedChatsScreen: React.FC = () => {
     </div>
   );
 };
+

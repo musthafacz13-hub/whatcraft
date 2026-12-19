@@ -53,54 +53,89 @@ interface PersistedState {
 
 const STORAGE_KEY = 'whatscraft_app_state_v1';
 
-function loadInitialPersistedState(): PersistedState {
+const DEFAULT_PERSISTED_STATE: PersistedState = {
+  theme: 'light',
+  isAuthenticated: false,
+  hasSeenOnboarding: false,
+  profile: INITIAL_PROFILE,
+  contacts: INITIAL_CONTACTS,
+  conversations: INITIAL_CONVERSATIONS,
+  updates: INITIAL_UPDATES,
+  channels: INITIAL_CHANNELS,
+  calls: INITIAL_CALLS,
+  privacy: INITIAL_PRIVACY,
+  notifications: INITIAL_NOTIFICATIONS,
+  accountSecurity: INITIAL_ACCOUNT_SECURITY,
+  grantedPermissions: [],
+  lockedPin: '0000',
+};
+
+function sanitizePersistedState(parsed: Partial<PersistedState>): PersistedState {
+  const validContacts = Array.isArray(parsed.contacts)
+    ? parsed.contacts.filter((c) => Boolean(c && typeof c.displayName === 'string' && c.displayName.trim()))
+    : INITIAL_CONTACTS;
+  const validContactIds = new Set(validContacts.map((c) => c.id));
+
+  const validConversations = Array.isArray(parsed.conversations)
+    ? parsed.conversations
+        .map((conv) => ({
+          ...conv,
+          messages: Array.isArray(conv.messages)
+            ? conv.messages.filter((m) => Boolean(m && (m.text || m.attachment)))
+            : [],
+        }))
+        .filter((conv) => {
+          const hasTitle = Boolean(conv.title && conv.title.trim());
+          const hasRealContact = Boolean(conv.contactId && validContactIds.has(conv.contactId));
+          return hasTitle || hasRealContact || conv.messages.length > 0;
+        })
+    : INITIAL_CONVERSATIONS;
+
+  const validUpdates = Array.isArray(parsed.updates)
+    ? parsed.updates.filter((u) => Boolean(u && typeof u.text === 'string' && u.text.trim()))
+    : INITIAL_UPDATES;
+
+  const validChannels = Array.isArray(parsed.channels)
+    ? parsed.channels.filter((ch) => Boolean(ch && typeof ch.title === 'string' && ch.title.trim()))
+    : INITIAL_CHANNELS;
+
+  const validCalls = Array.isArray(parsed.calls)
+    ? parsed.calls.filter((call) => Boolean(call && validContactIds.has(call.contactId) && call.timeLabel))
+    : INITIAL_CALLS;
+
+  return {
+    theme: parsed.theme === 'dark' ? 'dark' : 'light',
+    isAuthenticated: Boolean(parsed.isAuthenticated),
+    hasSeenOnboarding: Boolean(parsed.hasSeenOnboarding),
+    profile: { ...INITIAL_PROFILE, ...(parsed.profile || {}) },
+    contacts: validContacts,
+    conversations: validConversations,
+    updates: validUpdates,
+    channels: validChannels,
+    calls: validCalls,
+    privacy: { ...INITIAL_PRIVACY, ...(parsed.privacy || {}) },
+    notifications: { ...INITIAL_NOTIFICATIONS, ...(parsed.notifications || {}) },
+    accountSecurity: { ...INITIAL_ACCOUNT_SECURITY, ...(parsed.accountSecurity || {}) },
+    grantedPermissions: Array.isArray(parsed.grantedPermissions) ? parsed.grantedPermissions : [],
+    lockedPin: typeof parsed.lockedPin === 'string' ? parsed.lockedPin : '0000',
+  };
+}
+
+function readPersistedState(): PersistedState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
-      const parsed = JSON.parse(raw) as Partial<PersistedState>;
-      return {
-        theme: parsed.theme === 'dark' ? 'dark' : 'light',
-        isAuthenticated: Boolean(parsed.isAuthenticated),
-        hasSeenOnboarding: Boolean(parsed.hasSeenOnboarding),
-        profile: { ...INITIAL_PROFILE, ...(parsed.profile || {}) },
-        contacts: Array.isArray(parsed.contacts) ? parsed.contacts : INITIAL_CONTACTS,
-        conversations: Array.isArray(parsed.conversations)
-          ? parsed.conversations
-          : INITIAL_CONVERSATIONS,
-        updates: Array.isArray(parsed.updates) ? parsed.updates : INITIAL_UPDATES,
-        channels: Array.isArray(parsed.channels) ? parsed.channels : INITIAL_CHANNELS,
-        calls: Array.isArray(parsed.calls) ? parsed.calls : INITIAL_CALLS,
-        privacy: { ...INITIAL_PRIVACY, ...(parsed.privacy || {}) },
-        notifications: { ...INITIAL_NOTIFICATIONS, ...(parsed.notifications || {}) },
-        accountSecurity: { ...INITIAL_ACCOUNT_SECURITY, ...(parsed.accountSecurity || {}) },
-        grantedPermissions: Array.isArray(parsed.grantedPermissions)
-          ? parsed.grantedPermissions
-          : [],
-        lockedPin: typeof parsed.lockedPin === 'string' ? parsed.lockedPin : '0000',
-      };
+      return sanitizePersistedState(JSON.parse(raw) as Partial<PersistedState>);
     }
   } catch {
     // Fallback to clean initial state
   }
-  return {
-    theme: 'light',
-    isAuthenticated: false,
-    hasSeenOnboarding: false,
-    profile: INITIAL_PROFILE,
-    contacts: INITIAL_CONTACTS,
-    conversations: INITIAL_CONVERSATIONS,
-    updates: INITIAL_UPDATES,
-    channels: INITIAL_CHANNELS,
-    calls: INITIAL_CALLS,
-    privacy: INITIAL_PRIVACY,
-    notifications: INITIAL_NOTIFICATIONS,
-    accountSecurity: INITIAL_ACCOUNT_SECURITY,
-    grantedPermissions: [],
-    lockedPin: '0000',
-  };
+  return DEFAULT_PERSISTED_STATE;
 }
 
 interface AppContextValue {
+  isLoading: boolean;
+  refreshSync: () => void;
   theme: ThemeMode;
   setTheme: (theme: ThemeMode) => void;
   toggleTheme: () => void;
@@ -226,47 +261,54 @@ interface AppContextValue {
 const AppContext = createContext<AppContextValue | null>(null);
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [initial] = useState<PersistedState>(() => loadInitialPersistedState());
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [hasHydrated, setHasHydrated] = useState<boolean>(false);
 
-  const [theme, setThemeState] = useState<ThemeMode>(initial.theme);
+  const [theme, setThemeState] = useState<ThemeMode>(DEFAULT_PERSISTED_STATE.theme);
   const [desktopPreviewMode, setDesktopPreviewMode] = useState<'auto' | 'mobile'>('auto');
-  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(initial.isAuthenticated);
-  const [hasSeenOnboarding, setHasSeenOnboarding] = useState<boolean>(initial.hasSeenOnboarding);
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(
+    DEFAULT_PERSISTED_STATE.isAuthenticated
+  );
+  const [hasSeenOnboarding, setHasSeenOnboarding] = useState<boolean>(
+    DEFAULT_PERSISTED_STATE.hasSeenOnboarding
+  );
 
   const [screen, setScreen] = useState<ScreenId>('splash');
   const [history, setHistory] = useState<ScreenId[]>([]);
 
-  const [pendingAuthPhone, setPendingAuthPhone] = useState<string>(initial.profile.phone || '');
+  const [pendingAuthPhone, setPendingAuthPhone] = useState<string>('');
   const [pendingAuthCountryCode, setPendingAuthCountryCode] = useState<string>(
-    initial.profile.countryCode || '+00'
+    INITIAL_PROFILE.countryCode || '+00'
   );
-  const [pendingAuthEmail, setPendingAuthEmail] = useState<string>(initial.profile.email || '');
+  const [pendingAuthEmail, setPendingAuthEmail] = useState<string>('');
 
   const [activeTab, setActiveTab] = useState<MainTab>('chats');
   const [chatFilter, setChatFilter] = useState<ChatFilter>('all');
 
-  const [profile, setProfile] = useState<UserProfile>(initial.profile);
-  const [contacts, setContacts] = useState<Contact[]>(initial.contacts);
-  const [conversations, setConversations] = useState<Conversation[]>(initial.conversations);
-  const [activeConversationId, setActiveConversationId] = useState<string | null>(
-    initial.conversations[0]?.id ?? null
+  const [profile, setProfile] = useState<UserProfile>(DEFAULT_PERSISTED_STATE.profile);
+  const [contacts, setContacts] = useState<Contact[]>(DEFAULT_PERSISTED_STATE.contacts);
+  const [conversations, setConversations] = useState<Conversation[]>(
+    DEFAULT_PERSISTED_STATE.conversations
   );
+  const [activeConversationId, setActiveConversationId] = useState<string | null>(null);
 
   const [lockedUnlocked, setLockedUnlocked] = useState<boolean>(false);
-  const [lockedPin, setLockedPin] = useState<string>(initial.lockedPin);
+  const [lockedPin, setLockedPin] = useState<string>(DEFAULT_PERSISTED_STATE.lockedPin);
 
-  const [updates, setUpdates] = useState<StatusUpdate[]>(initial.updates);
-  const [channels, setChannels] = useState<ChannelItem[]>(initial.channels);
-  const [calls, setCalls] = useState<CallRecord[]>(initial.calls);
+  const [updates, setUpdates] = useState<StatusUpdate[]>(DEFAULT_PERSISTED_STATE.updates);
+  const [channels, setChannels] = useState<ChannelItem[]>(DEFAULT_PERSISTED_STATE.channels);
+  const [calls, setCalls] = useState<CallRecord[]>(DEFAULT_PERSISTED_STATE.calls);
   const [activeCall, setActiveCall] = useState<ActiveCallSession | null>(null);
 
-  const [privacy, setPrivacy] = useState<PrivacySettings>(initial.privacy);
-  const [notifications, setNotifications] = useState<NotificationSettings>(initial.notifications);
+  const [privacy, setPrivacy] = useState<PrivacySettings>(DEFAULT_PERSISTED_STATE.privacy);
+  const [notifications, setNotifications] = useState<NotificationSettings>(
+    DEFAULT_PERSISTED_STATE.notifications
+  );
   const [accountSecurity, setAccountSecurity] = useState<AccountSecuritySettings>(
-    initial.accountSecurity
+    DEFAULT_PERSISTED_STATE.accountSecurity
   );
   const [grantedPermissions, setGrantedPermissions] = useState<PermissionType[]>(
-    initial.grantedPermissions
+    DEFAULT_PERSISTED_STATE.grantedPermissions
   );
 
   const [attachmentSheetOpen, setAttachmentSheetOpen] = useState(false);
@@ -283,6 +325,45 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [toast, setToast] = useState<string | null>(null);
   const [connectionError, setConnectionError] = useState<boolean>(false);
 
+  // Genuine asynchronous hydration lifecycle so loading skeletons show briefly and always clear cleanly
+  useEffect(() => {
+    let cancelled = false;
+    const timer = window.setTimeout(() => {
+      try {
+        const hydrated = readPersistedState();
+        if (cancelled) return;
+        setThemeState(hydrated.theme);
+        setIsAuthenticated(hydrated.isAuthenticated);
+        setHasSeenOnboarding(hydrated.hasSeenOnboarding);
+        setProfile(hydrated.profile);
+        setPendingAuthPhone(hydrated.profile.phone || '');
+        setPendingAuthCountryCode(hydrated.profile.countryCode || '+00');
+        setPendingAuthEmail(hydrated.profile.email || '');
+        setContacts(hydrated.contacts);
+        setConversations(hydrated.conversations);
+        setActiveConversationId(hydrated.conversations[0]?.id ?? null);
+        setUpdates(hydrated.updates);
+        setChannels(hydrated.channels);
+        setCalls(hydrated.calls);
+        setPrivacy(hydrated.privacy);
+        setNotifications(hydrated.notifications);
+        setAccountSecurity(hydrated.accountSecurity);
+        setGrantedPermissions(hydrated.grantedPermissions);
+        setLockedPin(hydrated.lockedPin);
+      } finally {
+        if (!cancelled) {
+          setHasHydrated(true);
+          setIsLoading(false);
+        }
+      }
+    }, 120);
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, []);
+
   // Sync dark mode class on <html>
   useEffect(() => {
     const root = document.documentElement;
@@ -293,8 +374,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   }, [theme]);
 
-  // Persist to localStorage
+  // Persist to localStorage only after initial hydration completes
   useEffect(() => {
+    if (!hasHydrated) return;
     try {
       const payload: PersistedState = {
         theme,
@@ -317,6 +399,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       // Ignore storage quota errors
     }
   }, [
+    hasHydrated,
     theme,
     isAuthenticated,
     hasSeenOnboarding,
@@ -350,6 +433,24 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setToast((current) => (current === msg ? null : current));
     }, 2600);
   }, []);
+
+  const refreshSync = useCallback(() => {
+    setIsLoading(true);
+    setConnectionError(false);
+    window.setTimeout(() => {
+      try {
+        const hydrated = readPersistedState();
+        setContacts(hydrated.contacts);
+        setConversations(hydrated.conversations);
+        setUpdates(hydrated.updates);
+        setChannels(hydrated.channels);
+        setCalls(hydrated.calls);
+      } finally {
+        setIsLoading(false);
+        showToast('Conversations synced');
+      }
+    }, 240);
+  }, [showToast]);
 
   const setTheme = useCallback((next: ThemeMode) => {
     setThemeState(next);
@@ -915,6 +1016,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   return (
     <AppContext.Provider
       value={{
+        isLoading,
+        refreshSync,
         theme,
         setTheme,
         toggleTheme,

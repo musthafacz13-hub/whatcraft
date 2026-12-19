@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { ArrowLeft, Search, X } from 'lucide-react';
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -156,7 +156,7 @@ export const AppBar: React.FC<AppBarProps> = ({
   className = '',
 }) => (
   <header
-    className={`sticky top-0 z-10 flex flex-col gap-sm px-md pt-safe bg-light-surface dark:bg-dark-surface border-b border-light-divider dark:border-dark-divider ${className}`}
+    className={`shrink-0 sticky top-0 z-10 flex flex-col gap-sm px-md pt-safe bg-light-surface dark:bg-dark-surface border-b border-light-divider dark:border-dark-divider ${className}`}
   >
     <div className="flex items-center justify-between gap-sm min-h-row py-xs">
       <div className="flex items-center gap-xs min-w-0 flex-1">
@@ -314,6 +314,15 @@ export const Sheet: React.FC<SheetProps> = ({
   compact = false,
   responsiveCenter = true,
 }) => {
+  useEffect(() => {
+    if (!open) return;
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [open, onClose]);
+
   if (!open) return null;
 
   return (
@@ -331,19 +340,19 @@ export const Sheet: React.FC<SheetProps> = ({
         role="dialog"
         aria-modal="true"
         aria-label={ariaLabel}
-        className={`relative z-10 w-full max-w-md bg-light-surface dark:bg-dark-surface rounded-t-card ${
+        className={`relative z-10 w-full max-w-frame-md bg-light-surface dark:bg-dark-surface rounded-t-card ${
           responsiveCenter ? 'sm:rounded-card' : ''
-        } border-t sm:border border-light-divider dark:border-dark-divider shadow-elevated pt-sm pb-safe-lg px-md flex flex-col gap-sm ${
+        } border-t sm:border border-light-divider dark:border-dark-divider shadow-elevated pt-sm pb-safe-lg px-md flex flex-col gap-sm overflow-hidden ${
           compact ? 'max-h-sheet-compact' : 'max-h-sheet'
         }`}
       >
         <div
-          className="w-tap h-xs rounded-full bg-light-divider dark:bg-dark-divider mx-auto"
+          className="w-tap h-xs rounded-full bg-light-divider dark:bg-dark-divider mx-auto shrink-0"
           aria-hidden="true"
         />
         {title && (
-          <div className="flex items-center justify-between gap-sm">
-            <h2 className="font-title text-title text-light-on-surface dark:text-dark-on-surface">
+          <div className="flex items-center justify-between gap-sm shrink-0">
+            <h2 className="font-title text-title text-light-on-surface dark:text-dark-on-surface min-w-0 truncate">
               {title}
             </h2>
             <Button variant="icon" aria-label="Close" onClick={onClose}>
@@ -351,7 +360,7 @@ export const Sheet: React.FC<SheetProps> = ({
             </Button>
           </div>
         )}
-        <div className="overflow-y-auto flex-1 flex flex-col">{children}</div>
+        <div className="overflow-y-auto min-h-0 flex-1 flex flex-col">{children}</div>
       </section>
     </div>
   );
@@ -374,6 +383,15 @@ export const Dialog: React.FC<DialogProps> = ({
   children,
   maxWidth = 'sm',
 }) => {
+  useEffect(() => {
+    if (!open) return;
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [open, onClose]);
+
   if (!open) return null;
 
   return (
@@ -388,20 +406,20 @@ export const Dialog: React.FC<DialogProps> = ({
         aria-modal="true"
         aria-label={ariaLabel || title}
         className={`relative z-10 w-full ${
-          maxWidth === 'xs' ? 'max-w-xs' : 'max-w-sm'
-        } rounded-card bg-light-surface dark:bg-dark-surface border border-light-divider dark:border-dark-divider p-lg shadow-elevated flex flex-col gap-md`}
+          maxWidth === 'xs' ? 'max-w-frame-xs' : 'max-w-frame-sm'
+        } max-h-dialog rounded-card bg-light-surface dark:bg-dark-surface border border-light-divider dark:border-dark-divider p-md sm:p-lg shadow-elevated flex flex-col gap-md overflow-hidden`}
       >
         {title && (
-          <div className="flex items-center justify-between gap-sm">
-            <h2 className="font-title text-title text-light-on-surface dark:text-dark-on-surface">
+          <div className="flex items-center justify-between gap-sm shrink-0">
+            <h2 className="font-title text-title text-light-on-surface dark:text-dark-on-surface min-w-0">
               {title}
             </h2>
-            <Button variant="icon" aria-label="Close dialog" onClick={onClose} className="-mr-sm">
+            <Button variant="icon" aria-label="Close dialog" onClick={onClose} className="-mr-sm shrink-0">
               <X className="w-icon h-icon" aria-hidden="true" />
             </Button>
           </div>
         )}
-        {children}
+        <div className="flex flex-col gap-md overflow-y-auto min-h-0">{children}</div>
       </div>
     </div>
   );

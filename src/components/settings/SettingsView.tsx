@@ -15,7 +15,6 @@ import {
 import { useApp } from '../../context/AppContext';
 import { Avatar } from '../common/Avatar';
 import { BottomNav } from '../common/BottomNav';
-import { SkeletonBar } from '../common/SkeletonText';
 import { AppBar, Button, Dialog, ListRow, SearchInput } from '../common/UI';
 
 export const SettingsView: React.FC<{ isDesktopPanel?: boolean }> = ({
@@ -87,11 +86,7 @@ export const SettingsView: React.FC<{ isDesktopPanel?: boolean }> = ({
   );
 
   return (
-    <div
-      className={`relative flex flex-col bg-light-surface dark:bg-dark-surface ${
-        isDesktopPanel ? 'h-full' : 'min-h-dvh-screen'
-      }`}
-    >
+    <div className="relative flex flex-col flex-1 min-h-0 h-full overflow-hidden bg-light-surface dark:bg-dark-surface">
       <AppBar
         title="Settings"
         headingVariant="heading"
@@ -108,7 +103,7 @@ export const SettingsView: React.FC<{ isDesktopPanel?: boolean }> = ({
 
       {/* Main Scrollable Content */}
       <main
-        className={`flex-1 flex flex-col overflow-y-auto ${
+        className={`flex-1 min-h-0 flex flex-col overflow-y-auto ${
           isDesktopPanel ? 'pb-md' : 'pb-tab-clear'
         }`}
       >
@@ -130,20 +125,12 @@ export const SettingsView: React.FC<{ isDesktopPanel?: boolean }> = ({
                 label="Your profile avatar"
               />
               <div className="flex flex-col gap-xs min-w-0 flex-1">
-                {profile.name ? (
-                  <span className="text-body-medium text-light-on-surface dark:text-dark-on-surface truncate">
-                    {profile.name}
-                  </span>
-                ) : (
-                  <SkeletonBar widthClass="w-32" heightClass="h-4" tone="strong" />
-                )}
-                {profile.about ? (
-                  <span className="text-caption text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">
-                    {profile.about}
-                  </span>
-                ) : (
-                  <SkeletonBar widthClass="w-44" heightClass="h-3" tone="medium" />
-                )}
+                <span className="text-body-medium text-light-on-surface dark:text-dark-on-surface truncate">
+                  {profile.name || 'Your profile'}
+                </span>
+                <span className="text-caption text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">
+                  {profile.about || 'Tap to add your name and about'}
+                </span>
               </div>
             </button>
 
@@ -151,7 +138,7 @@ export const SettingsView: React.FC<{ isDesktopPanel?: boolean }> = ({
               variant="icon"
               aria-label="QR code"
               onClick={() => setQrOpen(true)}
-              className="text-primary-dark dark:text-primary hover:bg-primary-soft dark:hover:bg-primary/20"
+              className="text-primary-dark dark:text-primary hover:bg-primary-soft dark:hover:bg-primary/20 shrink-0"
             >
               <QrCode className="w-icon h-icon" aria-hidden="true" />
             </Button>

@@ -32,7 +32,6 @@ import { useApp } from '../../context/AppContext';
 import { Message, ReactionType } from '../../types/whatscraft';
 import { Avatar } from '../common/Avatar';
 import { EmptyStateCard } from '../common/Dialogs';
-import { SkeletonBar } from '../common/SkeletonText';
 import { Button, SearchInput } from '../common/UI';
 
 const VOICE_WAVEFORM_HEIGHTS = [
@@ -93,6 +92,7 @@ export const ConversationPane: React.FC<{ isDesktopPane?: boolean }> = ({
   isDesktopPane = false,
 }) => {
   const {
+    isLoading,
     conversations,
     activeConversationId,
     getContactById,
@@ -142,16 +142,20 @@ export const ConversationPane: React.FC<{ isDesktopPane?: boolean }> = ({
   if (!conversation) {
     return (
       <div
-        className={`flex-1 flex flex-col bg-light-chat-canvas dark:bg-dark-chat-canvas ${
-          isDesktopPane ? 'h-full' : 'min-h-dvh-screen'
+        className={`flex-1 min-h-0 h-full overflow-hidden flex flex-col bg-light-chat-canvas dark:bg-dark-chat-canvas ${
+          isDesktopPane ? '' : ''
         }`}
       >
         <EmptyStateCard
           icon={MessageCircle}
-          title="Select a conversation"
-          description="Choose a chat from the list or start a new conversation."
-          actionLabel="New chat"
-          onAction={() => navigate('new-chat')}
+          title={isLoading ? 'Loading conversations…' : 'No conversation selected'}
+          description={
+            isLoading
+              ? 'Loading your local chats.'
+              : 'Choose a chat from the list or start a new conversation.'
+          }
+          actionLabel={isLoading ? undefined : 'New chat'}
+          onAction={isLoading ? undefined : () => navigate('new-chat')}
         />
       </div>
     );
@@ -251,7 +255,7 @@ export const ConversationPane: React.FC<{ isDesktopPane?: boolean }> = ({
     return (
       <div
         key={msg.id}
-        className={`group flex flex-col max-w-bubble lg:max-w-md ${
+        className={`group flex flex-col max-w-bubble ${
           isOutgoing ? 'self-end items-end' : 'self-start items-start'
         }`}
       >
@@ -285,21 +289,12 @@ export const ConversationPane: React.FC<{ isDesktopPane?: boolean }> = ({
 
             {msg.replyTo && (
               <div className="rounded-DEFAULT bg-light-surface/70 dark:bg-dark-background/50 border border-light-divider dark:border-dark-divider px-sm py-xs flex flex-col gap-xs">
-                {msg.replyTo.isSkeleton ? (
-                  <>
-                    <SkeletonBar widthClass="w-20" heightClass="h-2.5" tone="primary" />
-                    <SkeletonBar widthClass="w-40" heightClass="h-2.5" tone="medium" />
-                  </>
-                ) : (
-                  <>
-                    <span className="text-caption-medium text-primary-dark dark:text-primary">
-                      {msg.replyTo.senderLabel}
-                    </span>
-                    <span className="text-caption text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">
-                      {msg.replyTo.snippet}
-                    </span>
-                  </>
-                )}
+                <span className="text-caption-medium text-primary-dark dark:text-primary">
+                  {msg.replyTo.senderLabel || 'Reply'}
+                </span>
+                <span className="text-caption text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">
+                  {msg.replyTo.snippet || 'Original message'}
+                </span>
               </div>
             )}
 
@@ -391,21 +386,12 @@ export const ConversationPane: React.FC<{ isDesktopPane?: boolean }> = ({
                   <FileText className="w-icon h-icon" aria-hidden="true" />
                 </div>
                 <div className="flex flex-col gap-xs pr-md min-w-0">
-                  {msg.attachment.label && msg.attachment.label !== 'Document' ? (
-                    <>
-                      <span className="text-body-medium text-light-on-surface dark:text-dark-on-surface truncate">
-                        {msg.attachment.label}
-                      </span>
-                      <span className="text-caption text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                        {msg.attachment.meta || 'Document'}
-                      </span>
-                    </>
-                  ) : (
-                    <>
-                      <SkeletonBar widthClass="w-32" heightClass="h-3" tone="strong" />
-                      <SkeletonBar widthClass="w-16" heightClass="h-2.5" tone="medium" />
-                    </>
-                  )}
+                  <span className="text-body-medium text-light-on-surface dark:text-dark-on-surface truncate">
+                    {msg.attachment.label || 'Document'}
+                  </span>
+                  <span className="text-caption text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    {msg.attachment.meta || 'Document'}
+                  </span>
                 </div>
               </button>
             )}
@@ -444,8 +430,8 @@ export const ConversationPane: React.FC<{ isDesktopPane?: boolean }> = ({
               </div>
             )}
 
-            {/* Text or Skeleton Lines */}
-            {msg.text ? (
+            {/* Text */}
+            {msg.text && (
               <p
                 className={`text-message text-light-on-surface dark:text-dark-on-surface whitespace-pre-wrap break-words ${
                   msg.attachment?.type === 'image' ? 'px-xs' : ''
@@ -453,17 +439,7 @@ export const ConversationPane: React.FC<{ isDesktopPane?: boolean }> = ({
               >
                 {msg.text}
               </p>
-            ) : msg.skeletonLines ? (
-              <div
-                className={`flex flex-col gap-xs ${
-                  msg.attachment?.type === 'image' ? 'px-xs' : ''
-                }`}
-              >
-                {msg.skeletonLines.map((w, idx) => (
-                  <SkeletonBar key={idx} widthClass={w} heightClass="h-3" tone="bubble" />
-                ))}
-              </div>
-            ) : null}
+            )}
 
             {/* Footer: Star, Time, Ticks */}
             <div
@@ -474,16 +450,10 @@ export const ConversationPane: React.FC<{ isDesktopPane?: boolean }> = ({
               {msg.starred && (
                 <Star className="w-icon-sm h-icon-sm fill-warning text-warning" aria-label="Starred" />
               )}
-              {msg.timeLabel ? (
+              {msg.timeLabel && (
                 <span className="text-caption text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
                   {msg.timeLabel}
                 </span>
-              ) : (
-                <SkeletonBar
-                  widthClass={msg.skeletonTimeWidth || 'w-8'}
-                  heightClass="h-2"
-                  tone="medium"
-                />
               )}
               {isOutgoing && renderTick(msg.status)}
             </div>
@@ -529,13 +499,9 @@ export const ConversationPane: React.FC<{ isDesktopPane?: boolean }> = ({
   };
 
   return (
-    <div
-      className={`flex flex-col bg-light-chat-canvas dark:bg-dark-chat-canvas ${
-        isDesktopPane ? 'h-full' : 'min-h-dvh-screen'
-      }`}
-    >
+    <div className="flex-1 min-h-0 h-full overflow-hidden flex flex-col bg-light-chat-canvas dark:bg-dark-chat-canvas">
       {/* Top Conversation Bar */}
-      <header className="sticky top-0 z-10 flex items-center justify-between gap-xs px-md pt-safe bg-light-surface dark:bg-dark-surface border-b border-light-divider dark:border-dark-divider">
+      <header className="shrink-0 sticky top-0 z-10 flex items-center justify-between gap-xs px-md pt-safe bg-light-surface dark:bg-dark-surface border-b border-light-divider dark:border-dark-divider">
         <div className="flex items-center justify-between gap-xs w-full min-h-row py-xs">
           <div className="flex items-center gap-xs min-w-0 flex-1">
             {!isDesktopPane && (
@@ -557,13 +523,9 @@ export const ConversationPane: React.FC<{ isDesktopPane?: boolean }> = ({
               />
 
               <div className="flex flex-col gap-xs min-w-0">
-                {displayName ? (
-                  <span className="text-body-medium text-light-on-surface dark:text-dark-on-surface truncate">
-                    {displayName}
-                  </span>
-                ) : (
-                  <SkeletonBar widthClass="w-28" heightClass="h-3.5" tone="strong" />
-                )}
+                <span className="text-body-medium text-light-on-surface dark:text-dark-on-surface truncate">
+                  {displayName || contact?.roleLabel || 'Conversation'}
+                </span>
 
                 {conversation.isTyping ? (
                   <span className="text-caption-medium text-primary-dark dark:text-primary">
@@ -571,7 +533,7 @@ export const ConversationPane: React.FC<{ isDesktopPane?: boolean }> = ({
                   </span>
                 ) : conversation.type === 'group' ? (
                   <span className="text-caption text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
-                    {(conversation.memberIds?.length || 3) + 1} participants
+                    {(conversation.memberIds?.length || 0) + 1} participants
                   </span>
                 ) : (
                   <div className="flex items-center gap-xs">
@@ -583,7 +545,9 @@ export const ConversationPane: React.FC<{ isDesktopPane?: boolean }> = ({
                       }`}
                       aria-hidden="true"
                     />
-                    <SkeletonBar widthClass="w-14" heightClass="h-2.5" tone="primary" />
+                    <span className="text-caption text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                      {conversation.isOnline ? 'Online' : 'Offline'}
+                    </span>
                   </div>
                 )}
               </div>
@@ -729,12 +693,15 @@ export const ConversationPane: React.FC<{ isDesktopPane?: boolean }> = ({
       {/* Message Canvas */}
       <section
         aria-label="Message history"
-        className="flex-1 flex flex-col gap-md px-md lg:px-lg py-md lg:py-lg overflow-y-auto"
+        className="flex-1 min-h-0 flex flex-col gap-md px-md lg:px-lg py-md lg:py-lg overflow-y-auto"
       >
-        {/* Date Chip */}
-        <div className="self-center px-md py-xs rounded-full bg-light-surface dark:bg-dark-surface border border-light-divider dark:border-dark-divider shadow-surface">
-          <SkeletonBar widthClass="w-14" heightClass="h-2.5" tone="medium" />
-        </div>
+        {filteredMessages.length > 0 && (
+          <div className="self-center px-md py-xs rounded-full bg-light-surface dark:bg-dark-surface border border-light-divider dark:border-dark-divider shadow-surface">
+            <span className="text-caption-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Today
+            </span>
+          </div>
+        )}
 
         {filteredMessages.length > 0 ? (
           filteredMessages.map(renderMessageBubble)
@@ -822,7 +789,7 @@ export const ConversationPane: React.FC<{ isDesktopPane?: boolean }> = ({
       )}
 
       {/* Bottom Input Bar */}
-      <footer className="sticky bottom-0 z-10 bg-light-surface dark:bg-dark-surface border-t border-light-divider dark:border-dark-divider px-sm lg:px-lg pt-sm pb-safe">
+      <footer className="shrink-0 sticky bottom-0 z-10 bg-light-surface dark:bg-dark-surface border-t border-light-divider dark:border-dark-divider px-sm lg:px-lg pt-sm pb-safe">
         {isRecording ? (
           <div className="flex items-center justify-between gap-sm min-h-tap">
             <Button

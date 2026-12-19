@@ -60,7 +60,7 @@ export const GlobalOverlays: React.FC = () => {
               {activeDialog.description}
             </p>
 
-            <div className="flex items-center justify-end gap-sm pt-xs">
+            <div className="flex flex-wrap items-center justify-end gap-sm pt-xs">
               <Button variant="ghost" size="tap" onClick={closeDialog}>
                 {activeDialog.cancelLabel || 'Cancel'}
               </Button>
@@ -116,7 +116,7 @@ export const GlobalOverlays: React.FC = () => {
         <div
           role="status"
           aria-live="polite"
-          className="fixed toast-above-tab left-1/2 -translate-x-1/2 z-50 px-md py-sm rounded-full bg-light-on-surface dark:bg-dark-incoming-bubble text-light-surface dark:text-dark-on-surface shadow-elevated border border-transparent dark:border-dark-divider flex items-center gap-sm whitespace-nowrap max-w-xs"
+          className="fixed toast-above-tab left-1/2 -translate-x-1/2 z-50 pointer-events-none px-md py-sm rounded-full bg-light-on-surface dark:bg-dark-incoming-bubble text-light-surface dark:text-dark-on-surface shadow-elevated border border-transparent dark:border-dark-divider flex items-center gap-sm max-w-toast"
         >
           <span className="text-body-medium truncate">{toast}</span>
         </div>
@@ -131,11 +131,11 @@ export const ConnectionErrorBanner: React.FC<{
 }> = ({ onRetry, onDismiss }) => (
   <div
     role="alert"
-    className="flex items-center justify-between gap-sm px-md py-sm bg-error/10 border-b border-error/25 text-light-on-surface dark:text-dark-on-surface"
+    className="shrink-0 flex flex-wrap items-center justify-between gap-sm px-md py-sm bg-error/10 border-b border-error/25 text-light-on-surface dark:text-dark-on-surface"
   >
-    <div className="flex items-center gap-sm min-w-0">
+    <div className="flex items-center gap-sm min-w-0 flex-1">
       <ShieldAlert className="w-icon h-icon text-error shrink-0" aria-hidden="true" />
-      <span className="text-caption-medium truncate">
+      <span className="text-caption-medium">
         Unable to sync messages. Check your connection.
       </span>
     </div>
@@ -160,10 +160,10 @@ export const EmptyStateCard: React.FC<{
   onAction?: () => void;
 }> = ({ icon: Icon, title, description, actionLabel, onAction }) => (
   <div className="flex-1 flex flex-col items-center justify-center text-center px-lg py-2xl gap-md">
-    <div className="w-16 h-16 rounded-full bg-light-background dark:bg-dark-incoming-bubble border border-light-divider dark:border-dark-divider text-light-on-surface-variant dark:text-dark-on-surface-variant flex items-center justify-center">
+    <div className="w-16 h-16 rounded-full bg-light-background dark:bg-dark-incoming-bubble border border-light-divider dark:border-dark-divider text-light-on-surface-variant dark:text-dark-on-surface-variant flex items-center justify-center shrink-0">
       <Icon className="w-icon h-icon" aria-hidden="true" />
     </div>
-    <div className="flex flex-col gap-xs max-w-xs">
+    <div className="flex flex-col gap-xs max-w-frame-xs w-full">
       <h3 className="font-title text-title text-light-on-surface dark:text-dark-on-surface">
         {title}
       </h3>

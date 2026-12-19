@@ -39,8 +39,8 @@ export const ProfileSetupScreen: React.FC = () => {
   };
 
   return (
-    <div className="min-h-dvh-screen flex flex-col justify-between bg-light-surface dark:bg-dark-background lg:items-center lg:justify-center lg:p-xl">
-      <div className="flex-1 lg:flex-none flex flex-col justify-between w-full lg:max-w-md lg:rounded-card lg:border lg:border-light-divider lg:dark:border-dark-divider lg:bg-light-surface lg:dark:bg-dark-surface lg:shadow-surface px-lg pt-safe pb-safe-lg">
+    <div className="min-h-dvh-screen overflow-y-auto flex flex-col justify-between bg-light-surface dark:bg-dark-background md:items-center md:justify-center md:p-xl">
+      <div className="flex-1 md:flex-none flex flex-col justify-between w-full md:max-w-frame-md md:rounded-card md:border md:border-light-divider md:dark:border-dark-divider md:bg-light-surface md:dark:bg-dark-surface md:shadow-surface px-lg pt-safe pb-safe-lg">
         {/* Top Bar: Step Indicator & Skip Link */}
         <header className="flex items-center justify-between gap-md pt-md">
           <div className="flex items-center gap-sm" role="status" aria-label="Step 2 of 2">

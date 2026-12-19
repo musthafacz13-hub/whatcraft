@@ -3,13 +3,16 @@ import { Search, UserPlus, Users } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { Avatar } from '../common/Avatar';
 import { EmptyStateCard } from '../common/Dialogs';
-import { SkeletonBar } from '../common/SkeletonText';
+import { ContactsListSkeleton } from '../common/SkeletonText';
 import { AppBar, Button, Dialog, Input, ListRow, SearchInput } from '../common/UI';
 
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 
-export const NewChatScreen: React.FC = () => {
+export const NewChatScreen: React.FC<{ isDesktopPanel?: boolean }> = ({
+  isDesktopPanel = false,
+}) => {
   const {
+    isLoading,
     contacts,
     createOrOpenDirectChat,
     createContact,
@@ -50,7 +53,11 @@ export const NewChatScreen: React.FC = () => {
   };
 
   return (
-    <div className="relative flex flex-col min-h-dvh-screen bg-light-surface dark:bg-dark-surface">
+    <div
+      className={`relative flex flex-col bg-light-surface dark:bg-dark-surface overflow-hidden ${
+        isDesktopPanel ? 'h-full min-h-0 flex-1' : 'h-full min-h-0 flex-1'
+      }`}
+    >
       <AppBar
         title="New chat"
         onBack={goBack}
@@ -78,7 +85,7 @@ export const NewChatScreen: React.FC = () => {
       />
 
       {/* Main Content */}
-      <main className="relative flex-1 flex flex-col overflow-y-auto pb-safe">
+      <main className="relative flex-1 min-h-0 flex flex-col overflow-y-auto pb-safe">
         <section
           aria-label="Quick actions"
           className="flex flex-col divide-y divide-light-divider dark:divide-dark-divider"
@@ -122,7 +129,9 @@ export const NewChatScreen: React.FC = () => {
         </div>
 
         {/* Contact Rows */}
-        {filteredContacts.length > 0 ? (
+        {isLoading ? (
+          <ContactsListSkeleton />
+        ) : filteredContacts.length > 0 ? (
           <div className="relative flex flex-1">
             <div
               className="flex-1 flex flex-col divide-y divide-light-divider dark:divide-dark-divider min-w-0"
@@ -144,30 +153,14 @@ export const NewChatScreen: React.FC = () => {
                     />
                   }
                   title={
-                    contact.displayName ? (
-                      <span className="text-body-medium text-light-on-surface dark:text-dark-on-surface truncate">
-                        {contact.displayName}
-                      </span>
-                    ) : (
-                      <SkeletonBar
-                        widthClass={contact.skeletonWidths.name}
-                        heightClass="h-3.5"
-                        tone="strong"
-                      />
-                    )
+                    <span className="text-body-medium text-light-on-surface dark:text-dark-on-surface truncate">
+                      {contact.displayName || contact.roleLabel}
+                    </span>
                   }
                   subtitle={
-                    contact.displayName ? (
-                      <span className="text-caption text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">
-                        {contact.aboutLabel || contact.phoneLabel || 'Available'}
-                      </span>
-                    ) : (
-                      <SkeletonBar
-                        widthClass={contact.skeletonWidths.about}
-                        heightClass="h-3"
-                        tone="subtle"
-                      />
-                    )
+                    <span className="text-caption text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">
+                      {contact.aboutLabel || contact.phoneLabel || 'Available'}
+                    </span>
                   }
                 />
               ))}
@@ -238,7 +231,7 @@ export const NewChatScreen: React.FC = () => {
             value={newAbout}
             onChange={(e) => setNewAbout(e.target.value)}
           />
-          <div className="flex justify-end gap-sm pt-xs">
+          <div className="flex flex-wrap justify-end gap-sm pt-xs">
             <Button variant="ghost" size="tap" onClick={() => setNewContactModalOpen(false)}>
               Cancel
             </Button>

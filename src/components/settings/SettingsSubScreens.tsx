@@ -14,10 +14,11 @@ import {
 import { useApp } from '../../context/AppContext';
 import { Avatar } from '../common/Avatar';
 import { EmptyStateCard } from '../common/Dialogs';
-import { SkeletonBar } from '../common/SkeletonText';
 import { AppBar, Button, Input, ListRow, Switch } from '../common/UI';
 
-export const EditProfileScreen: React.FC = () => {
+export const EditProfileScreen: React.FC<{ isDesktopPane?: boolean }> = ({
+  isDesktopPane = false,
+}) => {
   const { profile, updateProfile, goBack, requestPermission, showToast } = useApp();
   const [name, setName] = useState(profile.name);
   const [about, setAbout] = useState(profile.about);
@@ -40,11 +41,11 @@ export const EditProfileScreen: React.FC = () => {
   };
 
   return (
-    <div className="flex flex-col min-h-dvh-screen bg-light-background dark:bg-dark-background">
-      <AppBar title="Edit profile" onBack={goBack} />
+    <div className="flex flex-col flex-1 min-h-0 h-full overflow-hidden bg-light-background dark:bg-dark-background">
+      <AppBar title="Edit profile" onBack={isDesktopPane ? undefined : goBack} />
       <form
         onSubmit={handleSave}
-        className="flex-1 flex flex-col gap-lg p-lg pb-safe-lg max-w-lg w-full mx-auto"
+        className="flex-1 min-h-0 overflow-y-auto flex flex-col gap-lg p-lg pb-safe-lg max-w-frame-lg w-full mx-auto"
       >
         <div className="flex justify-center">
           <input
@@ -135,7 +136,9 @@ export const EditProfileScreen: React.FC = () => {
   );
 };
 
-export const AccountSettingsScreen: React.FC = () => {
+export const AccountSettingsScreen: React.FC<{ isDesktopPane?: boolean }> = ({
+  isDesktopPane = false,
+}) => {
   const {
     accountSecurity,
     updateAccountSecurity,
@@ -148,9 +151,9 @@ export const AccountSettingsScreen: React.FC = () => {
   } = useApp();
 
   return (
-    <div className="flex flex-col min-h-dvh-screen bg-light-background dark:bg-dark-background">
-      <AppBar title="Account" onBack={goBack} />
-      <main className="flex-1 flex flex-col gap-md py-md pb-safe-lg">
+    <div className="flex flex-col flex-1 min-h-0 h-full overflow-hidden bg-light-background dark:bg-dark-background">
+      <AppBar title="Account" onBack={isDesktopPane ? undefined : goBack} />
+      <main className="flex-1 min-h-0 overflow-y-auto flex flex-col gap-md py-md pb-safe-lg">
         <section className="bg-light-surface dark:bg-dark-surface border-y border-light-divider dark:border-dark-divider divide-y divide-light-divider dark:divide-dark-divider">
           <ListRow
             size="sm"
@@ -280,7 +283,9 @@ export const AccountSettingsScreen: React.FC = () => {
   );
 };
 
-export const PrivacySettingsScreen: React.FC = () => {
+export const PrivacySettingsScreen: React.FC<{ isDesktopPane?: boolean }> = ({
+  isDesktopPane = false,
+}) => {
   const { privacy, updatePrivacy, contacts, navigate, goBack } = useApp();
   const blockedCount = contacts.filter((c) => c.isBlocked).length;
 
@@ -291,9 +296,9 @@ export const PrivacySettingsScreen: React.FC = () => {
     val === 'off' ? '24h' : val === '24h' ? '7d' : val === '7d' ? '90d' : 'off';
 
   return (
-    <div className="flex flex-col min-h-dvh-screen bg-light-background dark:bg-dark-background">
-      <AppBar title="Privacy" onBack={goBack} />
-      <main className="flex-1 flex flex-col gap-md py-md pb-safe-lg">
+    <div className="flex flex-col flex-1 min-h-0 h-full overflow-hidden bg-light-background dark:bg-dark-background">
+      <AppBar title="Privacy" onBack={isDesktopPane ? undefined : goBack} />
+      <main className="flex-1 min-h-0 overflow-y-auto flex flex-col gap-md py-md pb-safe-lg">
         <section className="bg-light-surface dark:bg-dark-surface border-y border-light-divider dark:border-dark-divider divide-y divide-light-divider dark:divide-dark-divider">
           <ListRow
             size="sm"
@@ -451,7 +456,9 @@ export const PrivacySettingsScreen: React.FC = () => {
   );
 };
 
-export const BlockedContactsScreen: React.FC = () => {
+export const BlockedContactsScreen: React.FC<{ isDesktopPane?: boolean }> = ({
+  isDesktopPane = false,
+}) => {
   const { contacts, toggleBlockContact, goBack } = useApp();
   const [pickerOpen, setPickerOpen] = useState(false);
 
@@ -459,10 +466,10 @@ export const BlockedContactsScreen: React.FC = () => {
   const unblocked = contacts.filter((c) => !c.isBlocked);
 
   return (
-    <div className="flex flex-col min-h-dvh-screen bg-light-surface dark:bg-dark-surface">
+    <div className="flex flex-col flex-1 min-h-0 h-full overflow-hidden bg-light-surface dark:bg-dark-surface">
       <AppBar
         title="Blocked contacts"
-        onBack={goBack}
+        onBack={isDesktopPane ? undefined : goBack}
         rightSlot={
           <Button
             variant="icon"
@@ -476,29 +483,35 @@ export const BlockedContactsScreen: React.FC = () => {
       />
 
       {pickerOpen && (
-        <div className="bg-light-background dark:bg-dark-background border-b border-light-divider dark:border-dark-divider p-md flex flex-col gap-sm">
+        <div className="shrink-0 bg-light-background dark:bg-dark-background border-b border-light-divider dark:border-dark-divider p-md flex flex-col gap-sm">
           <span className="text-caption-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
             Select a contact to block
           </span>
-          <div className="flex flex-wrap gap-sm">
-            {unblocked.map((c) => (
-              <button
-                key={c.id}
-                type="button"
-                onClick={() => {
-                  toggleBlockContact(c.id);
-                  setPickerOpen(false);
-                }}
-                className="min-h-tap px-md rounded-full bg-light-surface dark:bg-dark-surface border border-light-divider dark:border-dark-divider text-caption-medium text-light-on-surface dark:text-dark-on-surface hover:border-error cursor-pointer transition-colors"
-              >
-                {c.displayName || c.roleLabel}
-              </button>
-            ))}
-          </div>
+          {unblocked.length > 0 ? (
+            <div className="flex flex-wrap gap-sm">
+              {unblocked.map((c) => (
+                <button
+                  key={c.id}
+                  type="button"
+                  onClick={() => {
+                    toggleBlockContact(c.id);
+                    setPickerOpen(false);
+                  }}
+                  className="min-h-tap px-md rounded-full bg-light-surface dark:bg-dark-surface border border-light-divider dark:border-dark-divider text-caption-medium text-light-on-surface dark:text-dark-on-surface hover:border-error cursor-pointer transition-colors"
+                >
+                  {c.displayName || c.roleLabel}
+                </button>
+              ))}
+            </div>
+          ) : (
+            <span className="text-caption text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              No unblocked contacts available.
+            </span>
+          )}
         </div>
       )}
 
-      <main className="flex-1 flex flex-col divide-y divide-light-divider dark:divide-dark-divider pb-safe">
+      <main className="flex-1 min-h-0 overflow-y-auto flex flex-col divide-y divide-light-divider dark:divide-dark-divider pb-safe">
         {blocked.length > 0 ? (
           blocked.map((c) => (
             <ListRow
@@ -506,13 +519,9 @@ export const BlockedContactsScreen: React.FC = () => {
               size="md"
               leading={<Avatar type="user" size="md" label={c.displayName || c.roleLabel} />}
               title={
-                c.displayName ? (
-                  <span className="text-body-medium text-light-on-surface dark:text-dark-on-surface truncate">
-                    {c.displayName}
-                  </span>
-                ) : (
-                  <SkeletonBar widthClass={c.skeletonWidths.name} heightClass="h-3.5" />
-                )
+                <span className="text-body-medium text-light-on-surface dark:text-dark-on-surface truncate">
+                  {c.displayName || c.roleLabel || 'Contact'}
+                </span>
               }
               trailing={
                 <Button
@@ -540,13 +549,15 @@ export const BlockedContactsScreen: React.FC = () => {
   );
 };
 
-export const ChatsSettingsScreen: React.FC = () => {
+export const ChatsSettingsScreen: React.FC<{ isDesktopPane?: boolean }> = ({
+  isDesktopPane = false,
+}) => {
   const { theme, setTheme, archiveAllChats, clearAllChats, openDialog, goBack } = useApp();
 
   return (
-    <div className="flex flex-col min-h-dvh-screen bg-light-background dark:bg-dark-background">
-      <AppBar title="Chats" onBack={goBack} />
-      <main className="flex-1 flex flex-col gap-md py-md pb-safe-lg">
+    <div className="flex flex-col flex-1 min-h-0 h-full overflow-hidden bg-light-background dark:bg-dark-background">
+      <AppBar title="Chats" onBack={isDesktopPane ? undefined : goBack} />
+      <main className="flex-1 min-h-0 overflow-y-auto flex flex-col gap-md py-md pb-safe-lg">
         <section className="bg-light-surface dark:bg-dark-surface border-y border-light-divider dark:border-dark-divider p-md flex flex-col gap-sm">
           <span className="text-caption-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
             Theme
@@ -618,16 +629,18 @@ export const ChatsSettingsScreen: React.FC = () => {
   );
 };
 
-export const NotificationsSettingsScreen: React.FC = () => {
+export const NotificationsSettingsScreen: React.FC<{ isDesktopPane?: boolean }> = ({
+  isDesktopPane = false,
+}) => {
   const { notifications, updateNotifications, requestPermission, goBack } = useApp();
 
   const cycleRingtone = (r: 'Default' | 'Chime' | 'Silent') =>
     r === 'Default' ? 'Chime' : r === 'Chime' ? 'Silent' : 'Default';
 
   return (
-    <div className="flex flex-col min-h-dvh-screen bg-light-background dark:bg-dark-background">
-      <AppBar title="Notifications" onBack={goBack} />
-      <main className="flex-1 flex flex-col gap-md py-md pb-safe-lg">
+    <div className="flex flex-col flex-1 min-h-0 h-full overflow-hidden bg-light-background dark:bg-dark-background">
+      <AppBar title="Notifications" onBack={isDesktopPane ? undefined : goBack} />
+      <main className="flex-1 min-h-0 overflow-y-auto flex flex-col gap-md py-md pb-safe-lg">
         <section className="bg-light-surface dark:bg-dark-surface border-y border-light-divider dark:border-dark-divider divide-y divide-light-divider dark:divide-dark-divider">
           <ListRow
             size="sm"
@@ -739,14 +752,16 @@ export const NotificationsSettingsScreen: React.FC = () => {
   );
 };
 
-export const StorageSettingsScreen: React.FC = () => {
+export const StorageSettingsScreen: React.FC<{ isDesktopPane?: boolean }> = ({
+  isDesktopPane = false,
+}) => {
   const { conversations, showToast, goBack } = useApp();
   const totalMessages = conversations.reduce((s, c) => s + c.messages.length, 0);
 
   return (
-    <div className="flex flex-col min-h-dvh-screen bg-light-background dark:bg-dark-background">
-      <AppBar title="Storage and data" onBack={goBack} />
-      <main className="flex-1 flex flex-col gap-md py-md pb-safe-lg">
+    <div className="flex flex-col flex-1 min-h-0 h-full overflow-hidden bg-light-background dark:bg-dark-background">
+      <AppBar title="Storage and data" onBack={isDesktopPane ? undefined : goBack} />
+      <main className="flex-1 min-h-0 overflow-y-auto flex flex-col gap-md py-md pb-safe-lg">
         <section className="bg-light-surface dark:bg-dark-surface border-y border-light-divider dark:border-dark-divider p-md flex flex-col gap-sm">
           <div className="flex items-center justify-between gap-md">
             <span className="text-body-medium text-light-on-surface dark:text-dark-on-surface">
@@ -777,12 +792,14 @@ export const StorageSettingsScreen: React.FC = () => {
   );
 };
 
-export const HelpScreen: React.FC = () => {
+export const HelpScreen: React.FC<{ isDesktopPane?: boolean }> = ({
+  isDesktopPane = false,
+}) => {
   const { openDialog, showToast, goBack } = useApp();
   return (
-    <div className="flex flex-col min-h-dvh-screen bg-light-background dark:bg-dark-background">
-      <AppBar title="Help" onBack={goBack} />
-      <main className="flex-1 flex flex-col gap-md py-md pb-safe-lg">
+    <div className="flex flex-col flex-1 min-h-0 h-full overflow-hidden bg-light-background dark:bg-dark-background">
+      <AppBar title="Help" onBack={isDesktopPane ? undefined : goBack} />
+      <main className="flex-1 min-h-0 overflow-y-auto flex flex-col gap-md py-md pb-safe-lg">
         <section className="bg-light-surface dark:bg-dark-surface border-y border-light-divider dark:border-dark-divider divide-y divide-light-divider dark:divide-dark-divider">
           <ListRow
             size="sm"

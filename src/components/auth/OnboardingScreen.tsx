@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Lock, MessagesSquare, PhoneCall } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
-import { SkeletonBar } from '../common/SkeletonText';
 import { Button } from '../common/UI';
 
 const STEPS = [
@@ -38,8 +37,8 @@ export const OnboardingScreen: React.FC = () => {
   };
 
   return (
-    <div className="min-h-dvh-screen flex flex-col justify-between bg-light-surface dark:bg-dark-background lg:items-center lg:justify-center lg:p-xl">
-      <div className="flex-1 lg:flex-none flex flex-col justify-between w-full lg:max-w-md lg:min-h-auth lg:rounded-card lg:border lg:border-light-divider lg:dark:border-dark-divider lg:bg-light-surface lg:dark:bg-dark-surface lg:shadow-surface px-lg pt-safe pb-safe-lg">
+    <div className="min-h-dvh-screen overflow-y-auto flex flex-col justify-between bg-light-surface dark:bg-dark-background md:items-center md:justify-center md:p-xl">
+      <div className="flex-1 md:flex-none flex flex-col justify-between w-full md:max-w-frame-md md:min-h-auth md:rounded-card md:border md:border-light-divider md:dark:border-dark-divider md:bg-light-surface md:dark:bg-dark-surface md:shadow-surface px-lg pt-safe pb-safe-lg">
         {/* Top Action Bar */}
         <header className="flex items-center justify-end pt-md">
           <Button variant="ghost" size="tap" onClick={completeOnboarding}>
@@ -59,18 +58,18 @@ export const OnboardingScreen: React.FC = () => {
 
             <div className="w-full flex flex-col gap-sm">
               <div className="self-start w-4/5 bg-light-incoming-bubble dark:bg-dark-incoming-bubble border border-light-divider dark:border-dark-divider rounded-bubble rounded-tl-sm px-md py-sm shadow-surface flex flex-col gap-xs">
-                <SkeletonBar widthClass="w-full" heightClass="h-3" />
-                <SkeletonBar widthClass="w-2/3" heightClass="h-3" />
+                <span className="block w-full h-2.5 rounded-full bg-light-divider dark:bg-dark-divider" />
+                <span className="block w-2/3 h-2.5 rounded-full bg-light-divider dark:bg-dark-divider" />
               </div>
 
               <div className="self-end w-3/4 bg-light-outgoing-bubble dark:bg-dark-outgoing-bubble rounded-bubble rounded-tr-sm px-md py-sm shadow-surface flex flex-col gap-xs">
-                <SkeletonBar widthClass="w-full" heightClass="h-3" />
+                <span className="block w-full h-2.5 rounded-full bg-primary/25 dark:bg-primary/30" />
               </div>
             </div>
           </div>
 
           {/* Title & Helper */}
-          <div className="w-full flex flex-col items-center text-center gap-sm max-w-xs">
+          <div className="w-full flex flex-col items-center text-center gap-sm max-w-frame-xs">
             <h1 className="font-heading text-heading text-light-on-surface dark:text-dark-on-surface text-balance">
               {current.title}
             </h1>

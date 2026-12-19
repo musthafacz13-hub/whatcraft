@@ -38,6 +38,13 @@
   --radius-bubble: 16px;
   --radius-full: 9999px;
 
+  /* Container Frame Width Scale (avoids Tailwind v4 --spacing-{xs,sm,md,lg} max-w collision) */
+  --container-frame-xs: 20rem;
+  --container-frame-sm: 24rem;
+  --container-frame-md: 28rem;
+  --container-frame-lg: 32rem;
+  --container-frame-xl: 36rem;
+
   /* Spacing & Sizing Scale (4/8px grid + design-system structural sizes) */
   --spacing-xs: 4px;
   --spacing-sm: 8px;
@@ -62,7 +69,7 @@
   --spacing-media-h: 128px;
 
   --spacing-rail: 72px;
-  --spacing-sidebar: 360px;
+  --spacing-sidebar: 344px;
   --spacing-phone: 412px;
   --spacing-phone-h: 820px;
   --spacing-auth: 640px;
@@ -129,6 +136,7 @@
   --text-caption-medium--font-weight: 600;
 
   /* Motion */
+  --transition-duration-state-change: 150ms;
   --ease-state-change: ease-out;
   --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
   --ease-surface-exit: cubic-bezier(0.3, 0, 1, 1);
@@ -149,6 +157,7 @@
 
   body {
     margin: 0;
+    min-height: 100vh;
     min-height: 100dvh;
     overflow-x: hidden;
     font-family: var(--font-body);
@@ -167,15 +176,50 @@
   svg.lucide {
     stroke-width: 1.75;
   }
+
+  @media (max-width: 639px) {
+    input:not([type='checkbox']):not([type='radio']),
+    textarea,
+    select {
+      font-size: 16px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 }
 
 @layer utilities {
   .min-h-dvh-screen {
+    min-height: 100vh;
     min-height: 100dvh;
   }
 
   .h-dvh-screen {
+    height: 100vh;
     height: 100dvh;
+  }
+
+  .h-phone-frame {
+    height: min(820px, calc(100vh - 88px));
+    height: min(820px, calc(100dvh - 88px));
+  }
+
+  .max-h-dialog {
+    max-height: 88vh;
+    max-height: 88dvh;
+  }
+
+  .max-w-toast {
+    max-width: calc(100vw - 32px);
   }
 
   .pt-safe {
@@ -214,15 +258,33 @@
   }
 
   .desktop-shell-grid {
-    grid-template-columns: var(--spacing-rail) var(--spacing-sidebar) 1fr;
+    grid-template-columns: 64px 296px minmax(0, 1fr);
+  }
+
+  @media (min-width: 1024px) {
+    .desktop-shell-grid {
+      grid-template-columns: var(--spacing-rail) var(--spacing-sidebar) minmax(0, 1fr);
+    }
+  }
+
+  @media (min-width: 1441px) {
+    .desktop-shell-grid {
+      grid-template-columns: var(--spacing-rail) 384px minmax(0, 1fr);
+    }
   }
 
   .auth-phone-grid {
-    grid-template-columns: auto 1fr;
+    grid-template-columns: auto minmax(0, 1fr);
   }
 
   .max-w-bubble {
-    max-width: 82%;
+    max-width: min(84%, 28rem);
+  }
+
+  @media (min-width: 1024px) {
+    .max-w-bubble {
+      max-width: min(70%, 34rem);
+    }
   }
 
   .max-w-bubble-focus {
@@ -248,5 +310,12 @@
   .alphabet-rail-pos {
     top: 35%;
     right: var(--spacing-xs);
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
 }

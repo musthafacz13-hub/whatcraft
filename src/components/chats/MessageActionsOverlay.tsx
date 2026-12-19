@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import {
   Check,
   Copy,
@@ -16,7 +16,6 @@ import {
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { ReactionType } from '../../types/whatscraft';
-import { SkeletonBar } from '../common/SkeletonText';
 
 export const MessageActionsOverlay: React.FC = () => {
   const {
@@ -34,6 +33,20 @@ export const MessageActionsOverlay: React.FC = () => {
   } = useApp();
 
   const [moreReactionsOpen, setMoreReactionsOpen] = useState(false);
+
+  const closeOverlay = useCallback(() => {
+    setMoreReactionsOpen(false);
+    setActionMessage(null);
+  }, [setActionMessage]);
+
+  useEffect(() => {
+    if (!actionMessage) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') closeOverlay();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [actionMessage, closeOverlay]);
 
   if (!actionMessage) return null;
 
@@ -57,13 +70,8 @@ export const MessageActionsOverlay: React.FC = () => {
     { type: 'flame', label: 'Flame', icon: Flame },
   ];
 
-  const closeOverlay = () => {
-    setMoreReactionsOpen(false);
-    setActionMessage(null);
-  };
-
   return (
-    <div className="fixed inset-0 z-30 flex flex-col justify-between">
+    <div className="fixed inset-0 z-30 flex flex-col justify-between overflow-hidden">
       {/* Dimmed Scrim Overlay */}
       <div
         className="fixed inset-0 bg-light-on-surface/40 dark:bg-black/60"
@@ -72,7 +80,7 @@ export const MessageActionsOverlay: React.FC = () => {
       />
 
       {/* Focused Long-Pressed Message + Reaction Bar Above */}
-      <div className="relative z-10 flex-1 flex flex-col justify-center px-md max-w-lg mx-auto w-full pt-safe">
+      <div className="relative z-10 flex-1 min-h-0 overflow-y-auto flex flex-col justify-center px-md py-md max-w-frame-lg mx-auto w-full pt-safe">
         <div
           className={`flex flex-col gap-sm max-w-bubble-focus ${
             actionMessage.direction === 'outgoing' ? 'self-end items-end' : 'self-start items-start'
@@ -82,7 +90,7 @@ export const MessageActionsOverlay: React.FC = () => {
           <div
             role="toolbar"
             aria-label="Message reactions"
-            className="inline-flex items-center gap-xs rounded-full bg-light-surface dark:bg-dark-surface border border-light-divider dark:border-dark-divider shadow-elevated px-sm py-xs"
+            className="inline-flex max-w-full overflow-x-auto no-scrollbar items-center gap-xs rounded-full bg-light-surface dark:bg-dark-surface border border-light-divider dark:border-dark-divider shadow-elevated px-sm py-xs"
           >
             {reactionButtons.map((r) => {
               const Icon = r.icon;
@@ -96,7 +104,7 @@ export const MessageActionsOverlay: React.FC = () => {
                     toggleReaction(actionMessage.conversationId, actionMessage.id, r.type);
                     setMoreReactionsOpen(false);
                   }}
-                  className={`inline-flex items-center justify-center w-tap h-tap min-w-tap min-h-tap rounded-full transition-colors cursor-pointer ${
+                  className={`inline-flex items-center justify-center w-tap h-tap min-w-tap min-h-tap shrink-0 rounded-full transition-colors cursor-pointer ${
                     isMine
                       ? 'text-primary-dark dark:text-primary bg-primary-soft dark:bg-primary/20'
                       : 'text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-chat-canvas dark:hover:bg-dark-incoming-bubble'
@@ -119,7 +127,7 @@ export const MessageActionsOverlay: React.FC = () => {
                       toggleReaction(actionMessage.conversationId, actionMessage.id, r.type);
                       setMoreReactionsOpen(false);
                     }}
-                    className="inline-flex items-center justify-center w-tap h-tap min-w-tap min-h-tap rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-chat-canvas dark:hover:bg-dark-incoming-bubble transition-colors cursor-pointer"
+                    className="inline-flex items-center justify-center w-tap h-tap min-w-tap min-h-tap shrink-0 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-chat-canvas dark:hover:bg-dark-incoming-bubble transition-colors cursor-pointer"
                   >
                     <Icon className="w-icon h-icon" aria-hidden="true" />
                   </button>
@@ -130,7 +138,7 @@ export const MessageActionsOverlay: React.FC = () => {
               type="button"
               aria-label="More reactions"
               onClick={() => setMoreReactionsOpen((v) => !v)}
-              className="inline-flex items-center justify-center w-tap h-tap min-w-tap min-h-tap rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-chat-canvas dark:hover:bg-dark-incoming-bubble transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center w-tap h-tap min-w-tap min-h-tap shrink-0 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-chat-canvas dark:hover:bg-dark-incoming-bubble transition-colors cursor-pointer"
             >
               <Plus className="w-icon h-icon" aria-hidden="true" />
             </button>
@@ -144,29 +152,13 @@ export const MessageActionsOverlay: React.FC = () => {
                 : 'bg-light-incoming-bubble dark:bg-dark-incoming-bubble rounded-tl-sm'
             }`}
           >
-            {actionMessage.text ? (
-              <p className="text-message text-light-on-surface dark:text-dark-on-surface">
-                {actionMessage.text}
-              </p>
-            ) : actionMessage.skeletonLines ? (
-              <>
-                {actionMessage.skeletonLines.map((w, idx) => (
-                  <SkeletonBar key={idx} widthClass={w} heightClass="h-3.5" tone="bubble" />
-                ))}
-              </>
-            ) : (
-              <span className="text-body-medium text-light-on-surface dark:text-dark-on-surface">
-                {actionMessage.attachment?.label || 'Attachment message'}
-              </span>
-            )}
+            <p className="text-message text-light-on-surface dark:text-dark-on-surface break-words">
+              {actionMessage.text || actionMessage.attachment?.label || 'Message'}
+            </p>
             <div className="flex items-center justify-end mt-xs">
-              {actionMessage.timeLabel ? (
-                <span className="text-caption text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
-                  {actionMessage.timeLabel}
-                </span>
-              ) : (
-                <SkeletonBar widthClass="w-8" heightClass="h-2" tone="medium" />
-              )}
+              <span className="text-caption text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+                {actionMessage.timeLabel || 'Just now'}
+              </span>
             </div>
           </article>
         </div>
@@ -177,7 +169,7 @@ export const MessageActionsOverlay: React.FC = () => {
         role="dialog"
         aria-modal="true"
         aria-label="Message actions"
-        className="relative z-10 w-full max-w-lg mx-auto bg-light-surface dark:bg-dark-surface rounded-t-card shadow-elevated pt-sm pb-safe-lg px-md border-t border-light-divider dark:border-dark-divider"
+        className="relative z-10 shrink-0 w-full max-w-frame-lg mx-auto max-h-[55dvh] overflow-y-auto bg-light-surface dark:bg-dark-surface rounded-t-card shadow-elevated pt-sm pb-safe-lg px-md border-t border-light-divider dark:border-dark-divider"
       >
         <div
           className="w-tap h-xs rounded-full bg-light-divider dark:bg-dark-divider mx-auto mb-sm"

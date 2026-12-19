@@ -20,8 +20,8 @@ export const GoogleSignInScreen: React.FC = () => {
   };
 
   return (
-    <div className="min-h-dvh-screen flex flex-col justify-between bg-light-surface dark:bg-dark-background lg:items-center lg:justify-center lg:p-xl">
-      <div className="flex-1 lg:flex-none flex flex-col w-full lg:max-w-md lg:rounded-card lg:border lg:border-light-divider lg:dark:border-dark-divider lg:bg-light-surface lg:dark:bg-dark-surface lg:shadow-surface">
+    <div className="min-h-dvh-screen overflow-y-auto flex flex-col justify-between bg-light-surface dark:bg-dark-background md:items-center md:justify-center md:p-xl">
+      <div className="flex-1 md:flex-none flex flex-col w-full md:max-w-frame-md md:rounded-card md:border md:border-light-divider md:dark:border-dark-divider md:bg-light-surface md:dark:bg-dark-surface md:shadow-surface">
         <header className="flex items-center px-md pt-safe pb-sm">
           <div className="pt-md">
             <Button variant="icon" aria-label="Go back" onClick={goBack}>

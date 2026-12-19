@@ -18,19 +18,23 @@ import { ChatFilter, Conversation } from '../../types/whatscraft';
 import { Avatar } from '../common/Avatar';
 import { BottomNav } from '../common/BottomNav';
 import { ConnectionErrorBanner, EmptyStateCard } from '../common/Dialogs';
-import { SkeletonBar } from '../common/SkeletonText';
+import { ChatListSkeleton } from '../common/SkeletonText';
 import { AppBar, Button, ListRow, SearchInput } from '../common/UI';
 
 interface ChatsHomeViewProps {
   isDesktopPanel?: boolean;
+  isContainedFrame?: boolean;
   showArchivedOnly?: boolean;
 }
 
 export const ChatsHomeView: React.FC<ChatsHomeViewProps> = ({
   isDesktopPanel = false,
+  isContainedFrame = false,
   showArchivedOnly = false,
 }) => {
   const {
+    isLoading,
+    refreshSync,
     conversations,
     activeConversationId,
     openConversation,
@@ -44,7 +48,6 @@ export const ChatsHomeView: React.FC<ChatsHomeViewProps> = ({
     lockedUnlocked,
     connectionError,
     setConnectionError,
-    showToast,
     toggleTheme,
     theme,
   } = useApp();
@@ -126,15 +129,11 @@ export const ChatsHomeView: React.FC<ChatsHomeViewProps> = ({
         }
         title={
           <div className="flex items-center justify-between gap-sm">
-            {displayName ? (
-              <span className="text-body-medium text-light-on-surface dark:text-dark-on-surface truncate">
-                {displayName}
-              </span>
-            ) : (
-              <SkeletonBar widthClass={conv.skeletonWidths.name} heightClass="h-3.5" tone="strong" />
-            )}
+            <span className="text-body-medium text-light-on-surface dark:text-dark-on-surface truncate">
+              {displayName || contact?.roleLabel || 'Conversation'}
+            </span>
 
-            {lastMsg?.timeLabel ? (
+            {lastMsg?.timeLabel && (
               <span
                 className={`tabular-nums shrink-0 ${
                   conv.unreadCount > 0
@@ -144,13 +143,6 @@ export const ChatsHomeView: React.FC<ChatsHomeViewProps> = ({
               >
                 {lastMsg.timeLabel}
               </span>
-            ) : (
-              <SkeletonBar
-                widthClass={conv.skeletonWidths.time}
-                heightClass="h-2.5"
-                tone={conv.unreadCount > 0 ? 'primary' : 'subtle'}
-                className="shrink-0"
-              />
             )}
           </div>
         }
@@ -165,20 +157,14 @@ export const ChatsHomeView: React.FC<ChatsHomeViewProps> = ({
                   typing…
                 </span>
               </div>
-            ) : hasRealPreview && lastMsg?.text ? (
+            ) : hasRealPreview ? (
               <span className="text-body text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">
                 {previewLabel}
               </span>
-            ) : conv.messages.length === 0 ? (
+            ) : (
               <span className="text-caption text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">
                 No messages yet
               </span>
-            ) : (
-              <SkeletonBar
-                widthClass={conv.skeletonWidths.preview}
-                heightClass="h-3"
-                tone={conv.unreadCount > 0 ? 'medium' : 'subtle'}
-              />
             )}
 
             <div className="flex items-center gap-xs shrink-0">
@@ -231,8 +217,8 @@ export const ChatsHomeView: React.FC<ChatsHomeViewProps> = ({
 
   return (
     <div
-      className={`relative flex flex-col bg-light-surface dark:bg-dark-surface ${
-        isDesktopPanel ? 'h-full' : 'min-h-dvh-screen'
+      className={`relative flex flex-col bg-light-surface dark:bg-dark-surface overflow-hidden ${
+        isDesktopPanel || isContainedFrame ? 'h-full min-h-0 flex-1' : 'h-dvh-screen'
       }`}
     >
       <AppBar
@@ -427,17 +413,14 @@ export const ChatsHomeView: React.FC<ChatsHomeViewProps> = ({
 
       {connectionError && (
         <ConnectionErrorBanner
-          onRetry={() => {
-            setConnectionError(false);
-            showToast('Conversations synced');
-          }}
+          onRetry={refreshSync}
           onDismiss={() => setConnectionError(false)}
         />
       )}
 
       {/* Main Conversation List */}
       <main
-        className={`flex-1 flex flex-col divide-y divide-light-divider dark:divide-dark-divider overflow-y-auto ${
+        className={`flex-1 min-h-0 flex flex-col divide-y divide-light-divider dark:divide-dark-divider overflow-y-auto ${
           isDesktopPanel || showArchivedOnly ? 'pb-md' : 'pb-tab-clear'
         }`}
       >
@@ -493,7 +476,9 @@ export const ChatsHomeView: React.FC<ChatsHomeViewProps> = ({
           />
         )}
 
-        {visibleConversations.length > 0 ? (
+        {isLoading ? (
+          <ChatListSkeleton />
+        ) : visibleConversations.length > 0 ? (
           <div
             className="flex flex-col divide-y divide-light-divider dark:divide-dark-divider"
             role="list"
@@ -509,6 +494,8 @@ export const ChatsHomeView: React.FC<ChatsHomeViewProps> = ({
                 ? 'No matching chats'
                 : showArchivedOnly
                 ? 'No archived chats'
+                : chatFilter === 'all'
+                ? 'No conversations yet'
                 : `No ${chatFilter} chats`
             }
             description={
@@ -537,7 +524,7 @@ export const ChatsHomeView: React.FC<ChatsHomeViewProps> = ({
             type="button"
             aria-label="New chat"
             onClick={() => navigate('new-chat')}
-            className="fixed fab-above-tab z-20 inline-flex items-center justify-center w-14 h-14 rounded-full bg-primary-dark text-light-surface shadow-elevated transition-colors duration-state-change ease-state-change hover:bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 cursor-pointer"
+            className="absolute fab-above-tab z-20 inline-flex items-center justify-center w-14 h-14 rounded-full bg-primary-dark text-light-surface shadow-elevated transition-colors duration-state-change ease-state-change hover:bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 cursor-pointer"
           >
             <MessageSquarePlus className="w-icon h-icon" aria-hidden="true" />
           </button>

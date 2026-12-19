@@ -52,7 +52,7 @@ const AUTH_SCREENS = new Set([
 const AppRouter: React.FC = () => {
   const { screen, desktopPreviewMode, setDesktopPreviewMode } = useApp();
 
-  const renderMobileScreen = () => {
+  const renderMobileScreen = (containedFrame = false) => {
     switch (screen) {
       case 'splash':
         return <SplashScreen />;
@@ -71,9 +71,9 @@ const AppRouter: React.FC = () => {
       case 'profile-setup':
         return <ProfileSetupScreen />;
       case 'chats-home':
-        return <ChatsHomeView />;
+        return <ChatsHomeView isContainedFrame={containedFrame} />;
       case 'archived-chats':
-        return <ChatsHomeView showArchivedOnly />;
+        return <ChatsHomeView isContainedFrame={containedFrame} showArchivedOnly />;
       case 'conversation':
         return <ConversationPane />;
       case 'new-chat':
@@ -124,8 +124,8 @@ const AppRouter: React.FC = () => {
       {isAuthScreen ? (
         renderMobileScreen()
       ) : desktopPreviewMode === 'mobile' ? (
-        <div className="min-h-dvh-screen bg-light-background dark:bg-dark-background flex flex-col items-center justify-center lg:py-md">
-          <div className="hidden lg:flex items-center justify-between w-full max-w-phone mb-sm px-xs">
+        <div className="min-h-dvh-screen bg-light-background dark:bg-dark-background flex flex-col items-center justify-center md:py-md">
+          <div className="hidden md:flex items-center justify-between w-full max-w-phone mb-sm px-xs">
             <span className="text-caption-medium text-light-on-surface-variant dark:text-dark-on-surface-variant">
               Mobile layout preview
             </span>
@@ -140,16 +140,18 @@ const AppRouter: React.FC = () => {
               </span>
             </Button>
           </div>
-          <div className="w-full lg:max-w-phone lg:h-phone-h lg:rounded-card lg:border lg:border-light-divider lg:dark:border-dark-divider lg:shadow-elevated overflow-y-auto relative">
-            {renderMobileScreen()}
+          <div className="w-full h-dvh-screen md:max-w-phone md:h-phone-frame md:rounded-card md:border md:border-light-divider md:dark:border-dark-divider md:shadow-elevated overflow-hidden relative flex flex-col">
+            {renderMobileScreen(true)}
           </div>
         </div>
       ) : (
         <>
-          <div className="hidden lg:block">
+          <div className="hidden md:block">
             <DesktopShell />
           </div>
-          <div className="block lg:hidden">{renderMobileScreen()}</div>
+          <div className="block md:hidden h-dvh-screen overflow-hidden flex flex-col">
+            {renderMobileScreen(true)}
+          </div>
         </>
       )}
 
